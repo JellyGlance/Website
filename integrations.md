@@ -21,6 +21,7 @@ JellyGlance uses Jellyfin as the source of truth for media, users, artwork, sess
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/overseerr.png" alt="Overseerr">
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/tdarr.png" alt="Tdarr">
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/maintainerr.png" alt="Maintainerr">
+    <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/webp/cleanuparr.webp" alt="Cleanuparr">
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/sickchill.png" alt="SickChill">
     <img src="/icons/selfhst/sonarr.svg" alt="Sonarr">
     <img src="/icons/selfhst/radarr.svg" alt="Radarr">
@@ -42,7 +43,7 @@ JellyGlance uses Jellyfin as the source of truth for media, users, artwork, sess
   </article>
   <article>
     <strong>Requests and automation</strong>
-    <span>Wizarr, Seerr apps, Arr apps, Tdarr, Maintainerr, and SickChill feed requests, automation, and cleanup surfaces.</span>
+    <span>Wizarr, Seerr apps, Arr apps, Tdarr, Maintainerr, Cleanuparr, and SickChill feed requests, automation, and cleanup surfaces.</span>
   </article>
   <article>
     <strong>Downloads and alerts</strong>
@@ -59,7 +60,7 @@ JellyGlance uses Jellyfin as the source of truth for media, users, artwork, sess
   </a>
   <a href="#3rd-party-apps" data-lane="media">
     <strong>3rd Party Apps</strong>
-    <span>Wizarr, Tdarr, Maintainerr, and SickChill.</span>
+    <span>Wizarr, Tdarr, Maintainerr, Cleanuparr, and SickChill.</span>
   </a>
   <a href="#seerr-apps" data-lane="seerr">
     <strong>Seerr Apps</strong>
@@ -83,7 +84,7 @@ JellyGlance uses Jellyfin as the source of truth for media, users, artwork, sess
   </a>
   <a href="#access-and-jobs" data-lane="media">
     <strong>Access And Jobs</strong>
-    <span>Auth surfaces, jobs, and setup order.</span>
+    <span>Quick Connect, OIDC, roles, and jobs.</span>
   </a>
 </div>
 
@@ -98,7 +99,7 @@ JellyGlance uses Jellyfin as the source of truth for media, users, artwork, sess
   <article data-lane="media">
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/wizarr.png" alt="">
     <strong>3rd Party Apps</strong>
-    <span>Wizarr invites, Tdarr transcodes, Maintainerr cleanup, and SickChill connection/health.</span>
+    <span>Wizarr invites, Tdarr transcodes, Maintainerr and Cleanuparr cleanup, and SickChill connection/health.</span>
   </article>
   <article data-lane="seerr">
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/jellyseerr.png" alt="">
@@ -172,6 +173,11 @@ JellyGlance uses Jellyfin as the source of truth for media, users, artwork, sess
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/maintainerr.png" alt="">
     <h3>Maintainerr</h3>
     <p>Monitor cleanup collections, scheduled actions, recent activity, storage state, health, and reclaimable space.</p>
+  </article>
+  <article>
+    <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/webp/cleanuparr.webp" alt="">
+    <h3>Cleanuparr</h3>
+    <p>Show Cleanuparr stats and health, and receive its strike and cleanup events by pointing a Gotify notification provider at JellyGlance. Downloads Cleanuparr is already handling are tagged so you are not alerted twice; failed imports and repeated stalls still raise an alert.</p>
   </article>
   <article>
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/audiobookshelf.png" alt="">
@@ -401,8 +407,8 @@ Newsletter content includes recently added media, weekly watch stats, active vie
     <span>Local accounts can be created for admin, manager, viewer, and custom role workflows.</span>
   </article>
   <article>
-    <strong>OIDC-Ready Auth</strong>
-    <span>OIDC settings are stored for environments that use an external identity provider.</span>
+    <strong>OIDC Single Sign-On</strong>
+    <span>Sign in through Authentik, Authelia, Keycloak, or another OIDC provider, with group-to-role mapping and an admin audit trail.</span>
   </article>
 </div>
 
@@ -423,3 +429,7 @@ Newsletter content includes recently added media, weekly watch stats, active vie
 | Clear Stale Task Logs | Marks interrupted task logs as stale |
 
 </div>
+
+## Companion Apps
+
+JellyGlance also has an [Android Companion app](/apps#android-companion) and an [OpenDeck / Stream Deck plugin](/apps#opendeck-stream-deck). Both sign in to your own JellyGlance server, so there is nothing extra to connect here.

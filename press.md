@@ -6,6 +6,15 @@ JellyGlance mentions, videos, newsletter notes, and community coverage.
 
 <div class="press-grid">
   <article class="press-card">
+    <div class="press-card-body">
+      <span>Marius Hosting · 15 October 2026</span>
+      <h3>Self-Hosted NAS News: Mid October 2026</h3>
+      <p>Marius Hosting's NAS news roundup listed its JellyGlance Synology guide among its most recently updated guides.</p>
+      <a href="https://mariushosting.com/self-hosted-nas-news-mid-october-2026/" target="_blank" rel="noreferrer">Read the roundup</a>
+    </div>
+  </article>
+
+  <article class="press-card">
     <a class="press-card-image" href="https://mariushosting.com/how-to-install-jellyglance-on-your-synology-nas/" target="_blank" rel="noreferrer">
       <img src="/press/mariushosting-synology-2026.png" alt="How to Install JellyGlance on Your Synology NAS">
     </a>
@@ -16,6 +25,34 @@ JellyGlance mentions, videos, newsletter notes, and community coverage.
       <a href="https://mariushosting.com/how-to-install-jellyglance-on-your-synology-nas/" target="_blank" rel="noreferrer">Read the guide</a>
     </div>
   </article>
+
+  <article class="press-card">
+    <div class="press-card-body">
+      <span>Servers@Home Wiki · Deployment guide</span>
+      <h3>A Guide to Deploy JellyGlance</h3>
+      <p>The Servers@Home community wiki has a JellyGlance page with a ready-to-use Docker Compose setup.</p>
+      <a href="https://wiki.serversatho.me/jellyglance" target="_blank" rel="noreferrer">Read the guide</a>
+    </div>
+  </article>
+
+  <article class="press-card">
+    <div class="press-card-body">
+      <span>Dashboard Icons · Updated on 11 August 2026</span>
+      <h3>JellyGlance Addon Icon</h3>
+      <p>JellyGlance was added to Dashboard Icons, making it easier to use the project logo in homelab dashboards and launch pages.</p>
+      <a href="https://dashboardicons.com/icons/jellyglance" target="_blank" rel="noreferrer">View the icon</a>
+    </div>
+  </article>
+
+  <article class="press-card">
+    <div class="press-card-body">
+      <span>AlternativeTo · 10 August 2026</span>
+      <h3>JellyGlance Alternatives Listing</h3>
+      <p>JellyGlance was added to AlternativeTo as an option for users comparing Jellyfin admin dashboards, including alternatives to Jellystat and Jellydash.</p>
+      <a href="https://alternativeto.net/software/jellyglance/" target="_blank" rel="noreferrer">View the listing</a>
+    </div>
+  </article>
+
   <article class="press-card is-video">
     <div class="press-video-frame">
       <iframe
@@ -43,24 +80,6 @@ JellyGlance mentions, videos, newsletter notes, and community coverage.
       <h3>Self-Host Weekly</h3>
       <p>JellyGlance was mentioned in Self-Host Weekly, a recurring roundup of self-hosted news, projects, releases, and community links.</p>
       <a href="/press/self-host-weekly-2026-07-31">Read the post</a>
-    </div>
-  </article>
-
-  <article class="press-card">
-    <div class="press-card-body">
-      <span>Dashboard Icons · Updated on 11 August 2026</span>
-      <h3>JellyGlance Addon Icon</h3>
-      <p>JellyGlance was added to Dashboard Icons, making it easier to use the project logo in homelab dashboards and launch pages.</p>
-      <a href="https://dashboardicons.com/icons/jellyglance" target="_blank" rel="noreferrer">View the icon</a>
-    </div>
-  </article>
-
-  <article class="press-card">
-    <div class="press-card-body">
-      <span>AlternativeTo · 10 August 2026</span>
-      <h3>JellyGlance Alternatives Listing</h3>
-      <p>JellyGlance was added to AlternativeTo as an option for users comparing Jellyfin admin dashboards, including alternatives to Jellystat and Jellydash.</p>
-      <a href="https://alternativeto.net/software/jellyglance/" target="_blank" rel="noreferrer">View the listing</a>
     </div>
   </article>
 </div>

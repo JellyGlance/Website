@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: JellyGlance
-  text: Jellyfin admin, without the tab juggling.
-  tagline: A self-hosted dashboard for live sessions, libraries, users, requests, downloads, transcodes, invites, cleanup, Jellyfin jobs, health checks, backups, imports, newsletters, and webhooks.
+  text: Jellyfin and Emby admin, without the tab juggling.
+  tagline: A self-hosted dashboard for live sessions, libraries, users, stats and recaps, requests, downloads, transcodes, invites, cleanup, Jellyfin jobs, health checks, backups, imports, newsletters, and webhooks.
   image:
     src: /full-logo-transparent.png
     alt: JellyGlance
@@ -29,7 +29,18 @@ features:
   - title: Download Awareness
     details: Connect torrent and Usenet clients for queue visibility, progress, stalled items, and integration health without showing empty download pages.
   - title: 3rd Party Apps
-    details: Connect Wizarr invites, Tdarr transcodes, Maintainerr cleanup, and SickChill series automation from one clearer integrations area.
+    details: Connect Wizarr invites, Tdarr transcodes, Maintainerr and Cleanuparr cleanup, and SickChill series automation from one clearer integrations area.
+  - title: Stats And Recaps
+    details: Top titles, users, clients, and libraries, watch-time trends, activity heatmaps, and weekly, monthly, and yearly recaps with shareable cards.
+  - title: Ask Blobbo
+    details: The built-in helper answers questions about your server, finds a title, opens it in the right app, and walks new admins through troubleshooting.
+  - title: Sign-In Your Way
+    details: Local accounts, Jellyfin Quick Connect, or OIDC single sign-on with Authentik, Authelia, or Keycloak, plus roles, group mapping, and an admin audit trail.
+  - title: Household Friendly
+    details: A household role gives family members their own My Glance page, per-user newsletter digests, and the app in nine languages.
+  - title: Install Anywhere, Use Everywhere
+    details: Install with Docker or from Unraid Community Apps, then use the Android Companion app on your phone and the OpenDeck plugin on Stream Deck keys.
+    link: /apps
   - title: Custom Dashboards
     details: Reorder widgets, tune kiosk mode, adjust density, choose widget sizes, and keep integration pages hidden until they are useful.
   - title: Operations Tools

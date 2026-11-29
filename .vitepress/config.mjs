@@ -45,6 +45,7 @@ export default defineConfig({
       { text: "Features", link: "/features" },
       { text: "Screenshots", link: "/screenshots" },
       { text: "Integrations", link: "/integrations" },
+      { text: "Apps", link: "/apps" },
       { text: "Roadmap", link: "/roadmap" },
       { text: "Releases", link: "/releases" },
       { text: "Press", link: "/press" },
@@ -54,7 +55,7 @@ export default defineConfig({
     sidebar: false,
     socialLinks: [
       { icon: "discord", link: "https://discord.gg/dMGhv8j2kx" },
-      { icon: "github", link: "https://github.com/Nerdy-Technician/JellyGlance" }
+      { icon: "github", link: "https://github.com/JellyGlance/Server" }
     ],
     search: {
       provider: "local",
@@ -78,6 +79,7 @@ export default defineConfig({
 
           const aliases = {
             "features.md": "compare comparison jellystat jellydash vs alternative features table",
+            "apps.md": "install unraid community apps docker compose ghcr android companion app mobile phone apk opendeck stream deck streamdeck plugin keys homepage homarr",
             "integrations.md": "sonarr radarr lidarr bazarr jellyseerr overseerr qbittorrent sabnzbd nzbget wizarr tdarr maintainerr discord gotify",
             "screenshots.md": "screenshots gallery dashboard pictures ui"
           };
@@ -89,7 +91,7 @@ export default defineConfig({
       }
     },
     footer: {
-      message: 'Built for Jellyfin homeservers.<nav class="site-footer-links"><a href="https://docs.jellyglance.com/" target="_blank" rel="noreferrer">Docs</a><a href="/releases">Releases</a><a href="/press">Press</a><a href="https://discord.gg/dMGhv8j2kx" target="_blank" rel="noreferrer">Discord</a></nav><a href="https://buymeacoffee.com/nerdytechnician" target="_blank" rel="noreferrer">Buy me a coffee</a>',
+      message: 'Built for Jellyfin homeservers.<nav class="site-footer-links"><a href="https://docs.jellyglance.com/" target="_blank" rel="noreferrer">Docs</a><a href="/apps">Apps</a><a href="/releases">Releases</a><a href="/press">Press</a><a href="https://discord.gg/dMGhv8j2kx" target="_blank" rel="noreferrer">Discord</a></nav><a href="https://buymeacoffee.com/nerdytechnician" target="_blank" rel="noreferrer">Buy me a coffee</a>',
       copyright: "Released under GPL-3.0."
     },
     outline: {
@@ -114,7 +116,7 @@ export default defineConfig({
     };
 
     if (currentRelease.version) {
-      pushAlt(currentRelease.version, currentRelease.url || "https://github.com/Nerdy-Technician/JellyGlance/releases/latest");
+      pushAlt(currentRelease.version, currentRelease.url || "https://github.com/JellyGlance/Server/releases/latest");
     }
     if (latestBetaRelease.version && latestBetaRelease.version !== currentRelease.version) {
       pushAlt(`Beta ${latestBetaRelease.version}`, latestBetaRelease.url);

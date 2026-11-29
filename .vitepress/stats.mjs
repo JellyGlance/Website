@@ -1,9 +1,9 @@
-const REPO = "Nerdy-Technician/JellyGlance";
+const REPO = "JellyGlance/Server";
 const USER_AGENT = "JellyGlance-docs";
 const REQUEST_TIMEOUT_MS = 8000;
 const REPO_URL = `https://github.com/${REPO}`;
 const STARS_URL = `${REPO_URL}/stargazers`;
-const DOWNLOADS_URL = `${REPO_URL}/pkgs/container/jellyglance`;
+const DOWNLOADS_URL = `${REPO_URL}/pkgs/container/server`;
 
 function githubToken() {
   return process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";

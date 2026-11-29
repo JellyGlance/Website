@@ -8,9 +8,9 @@ const shots = [
   },
   {
     href: "/screenshots",
-    src: "/screenshots/downloads.png",
-    title: "Download queues",
-    detail: "Torrent and Usenet progress next to the request that started them."
+    src: "/screenshots/invites.png",
+    title: "Wizarr invites",
+    detail: "Hand out Jellyfin access without a second admin tab."
   },
   {
     href: "/screenshots",
