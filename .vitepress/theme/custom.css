@@ -981,6 +981,29 @@
   color: #f87171;
 }
 
+.features-compare-mark.is-partial {
+  color: #fbbf24;
+  cursor: help;
+}
+
+.features-compare-group {
+  padding: 10px 10px 6px;
+  border-top: 1px solid var(--vp-c-border);
+  color: #c9a7e6;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(201, 167, 230, 0.05);
+}
+
+.features-compare-legend {
+  max-width: 920px;
+  margin: -12px 0 24px;
+  color: var(--vp-c-text-2);
+  font-size: 0.75rem;
+}
+
 .features-compare-row:nth-child(even) {
   background: rgba(255, 255, 255, 0.02);
 }
@@ -990,7 +1013,8 @@
     overflow-x: auto;
   }
 
-  .features-compare-row {
+  .features-compare-row,
+  .features-compare-group {
     min-width: 560px;
   }
 }

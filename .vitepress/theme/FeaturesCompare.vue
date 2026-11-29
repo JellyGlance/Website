@@ -5,29 +5,92 @@ const products = [
   { id: "jellydash", name: "Jellydash", logo: "/icons/compare/jellydash.png", href: "https://jellydash.madebymartz.com" }
 ];
 
-const rows = [
-  { name: "Live playback sessions", why: "See who is watching, on which client, and how the stream is delivered.", values: { jellyglance: true, jellystat: true, jellydash: true } },
-  { name: "Stop session / on-screen message", why: "Kick a stuck stream or send a note to the TV without opening Jellyfin.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Watch history", why: "What people finished, not only what is playing right now.", values: { jellyglance: true, jellystat: true, jellydash: true } },
-  { name: "User and watch statistics", why: "Who uses the server and which titles they actually watch.", values: { jellyglance: true, jellystat: true, jellydash: true } },
-  { name: "Library insight and metadata gaps", why: "Spot missing posters and thin libraries before users do.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Seerr request management", why: "Approve or reject Jellyseerr and Overseerr asks in Glance.", values: { jellyglance: true, jellystat: false, jellydash: true } },
-  { name: "Download queues", why: "Torrent and Usenet progress next to the request that started them.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Arr release calendar", why: "Upcoming Sonarr, Radarr, and Lidarr dates in one place.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Tdarr / transcode ops", why: "Watch encode jobs without opening Tdarr itself.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Wizarr invites", why: "Hand out Jellyfin access without a second admin tab.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Maintainerr cleanup", why: "See what is marked for deletion before space runs out.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Webhooks and notifications", why: "Discord, ntfy, Telegram, and similar pings when something happens.", values: { jellyglance: true, jellystat: false, jellydash: true } },
-  { name: "Email newsletters", why: "A weekly digest of new media and activity.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Backups and restore", why: "Snapshot Glance data and bring it back after a rebuild.", values: { jellyglance: true, jellystat: true, jellydash: false } },
-  { name: "Import Jellystat / Tautulli history", why: "Keep old watch stats when you switch dashboards.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Custom home / kiosk layout", why: "Family TV or admin desk, same app, different widgets.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Homepage / Homarr API widgets", why: "Token-auth Homarr JSON, Homepage YAML, widgets-only keys, and Settings → API Key explorer.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Installable PWA", why: "Home-screen app instead of another browser tab.", values: { jellyglance: true, jellystat: false, jellydash: true } },
-  { name: "Jellyfin jobs and tasks", why: "Library scans and scheduled work from Glance.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Integration health checks", why: "Know which Arr or download client is down.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-  { name: "Docker self-host", why: "One Compose file for everyday installs.", values: { jellyglance: true, jellystat: true, jellydash: true } }
+// true = yes, false = no, a string = partial support (shown as ~ with the string as its tooltip).
+const groups = [
+  {
+    name: "Watching now",
+    rows: [
+      { name: "Jellyfin and Emby", why: "Works with either server, picked during setup or detected from the URL.", values: { jellyglance: true, jellystat: true, jellydash: false } },
+      { name: "Live playback sessions", why: "See who is watching, on which client, and how the stream is delivered.", values: { jellyglance: true, jellystat: true, jellydash: true } },
+      { name: "Stop session / on-screen message", why: "Kick a stuck stream or send a note to the TV without opening Jellyfin.", values: { jellyglance: true, jellystat: false, jellydash: false } }
+    ]
+  },
+  {
+    name: "History and stats",
+    rows: [
+      { name: "Watch history", why: "What people finished, not only what is playing right now.", values: { jellyglance: true, jellystat: true, jellydash: true } },
+      { name: "User and watch statistics", why: "Who uses the server and which titles they actually watch.", values: { jellyglance: true, jellystat: true, jellydash: true } },
+      { name: "Weekly, monthly, and yearly recaps", why: "Look back on a week, month, or year, with shareable cards.", values: { jellyglance: true, jellystat: false, jellydash: "Monthly recap only" } },
+      { name: "Library insight and metadata gaps", why: "Spot missing posters and thin libraries before users do.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Import Jellystat / Tautulli history", why: "Keep old watch stats when you switch dashboards.", values: { jellyglance: true, jellystat: false, jellydash: false } }
+    ]
+  },
+  {
+    name: "Requests and downloads",
+    rows: [
+      { name: "Seerr request management", why: "Approve or reject Jellyseerr and Overseerr requests in Glance.", values: { jellyglance: true, jellystat: false, jellydash: true } },
+      { name: "Download queues", why: "Torrent and Usenet progress next to the request that started them.", values: { jellyglance: true, jellystat: false, jellydash: "Read-only queues, not linked to requests" } },
+      { name: "Arr release calendar", why: "Upcoming Sonarr, Radarr, and Lidarr dates in one place.", values: { jellyglance: true, jellystat: false, jellydash: false } }
+    ]
+  },
+  {
+    name: "Integrations",
+    rows: [
+      { name: "Tdarr / transcode ops", why: "Watch encode jobs without opening Tdarr itself.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Wizarr invites", why: "Hand out Jellyfin access without a second admin tab.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Maintainerr and Cleanuparr cleanup", why: "See what is marked for deletion, and what Cleanuparr is already handling.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Audiobookshelf listening", why: "Who is listening and what was added, next to your video libraries.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Integration health checks", why: "Know which Arr or download client is down.", values: { jellyglance: true, jellystat: false, jellydash: false } }
+    ]
+  },
+  {
+    name: "Alerts and admin",
+    rows: [
+      { name: "Webhooks and notifications", why: "Discord, ntfy, Telegram, and similar pings when something happens.", values: { jellyglance: true, jellystat: true, jellydash: true } },
+      { name: "Email newsletters", why: "A weekly digest of new media and activity, per user if you like.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Jellyfin jobs and tasks", why: "Library scans and scheduled work from Glance.", values: { jellyglance: true, jellystat: false, jellydash: "Read-only task list" } },
+      { name: "Backups and restore", why: "Snapshot Glance data and bring it back after a rebuild.", values: { jellyglance: true, jellystat: true, jellydash: false } },
+      { name: "Ask Blobbo", why: "A built-in helper that answers questions about your server and finds titles.", values: { jellyglance: true, jellystat: false, jellydash: false } }
+    ]
+  },
+  {
+    name: "Accounts and access",
+    rows: [
+      { name: "OIDC single sign-on", why: "Sign in through Authentik, Authelia, or Keycloak with group-to-role mapping.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Household logins and My Glance", why: "Family members sign in to their own page, not the admin home.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Translations", why: "The interface in your language, not only English.", values: { jellyglance: true, jellystat: true, jellydash: false } }
+    ]
+  },
+  {
+    name: "Apps and layout",
+    rows: [
+      { name: "Custom home / kiosk layout", why: "Family TV or admin desk, same app, different widgets.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Installable PWA", why: "Home-screen app instead of another browser tab.", values: { jellyglance: true, jellystat: false, jellydash: true } },
+      { name: "Android companion app", why: "Streams, requests, health, and home-screen widgets on your phone.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Stream Deck / OpenDeck keys", why: "Live widgets on physical keys, with stop-stream on a long press.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Homepage / Homarr API widgets", why: "Token-auth Homarr JSON, Homepage YAML, widgets-only keys, and Settings → API Key explorer.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Docker self-host", why: "One Compose file for everyday installs.", values: { jellyglance: true, jellystat: true, jellydash: true } }
+    ]
+  }
 ];
+
+function markClass(value) {
+  if (value === true) return "is-yes";
+  if (value) return "is-partial";
+  return "is-no";
+}
+
+function markText(value) {
+  if (value === true) return "✓";
+  if (value) return "~";
+  return "✕";
+}
+
+function markLabel(value) {
+  if (value === true) return "Yes";
+  if (value) return `Partly: ${value}`;
+  return "No";
+}
 </script>
 
 <template>
@@ -48,22 +111,29 @@ const rows = [
       </a>
     </div>
 
-    <div v-for="row in rows" :key="row.name" class="features-compare-row" role="row">
-      <div class="features-compare-feature" role="rowheader" :title="row.why">
-        <strong>{{ row.name }}</strong>
-        <small>{{ row.why }}</small>
+    <template v-for="group in groups" :key="group.name">
+      <div class="features-compare-group" role="row">
+        <span role="rowheader">{{ group.name }}</span>
       </div>
-      <div
-        v-for="product in products"
-        :key="`${row.name}-${product.id}`"
-        class="features-compare-mark"
-        :class="row.values[product.id] ? 'is-yes' : 'is-no'"
-        role="cell"
-      >
-        <span :aria-label="row.values[product.id] ? 'Yes' : 'No'">
-          {{ row.values[product.id] ? "✓" : "✕" }}
-        </span>
+      <div v-for="row in group.rows" :key="row.name" class="features-compare-row" role="row">
+        <div class="features-compare-feature" role="rowheader" :title="row.why">
+          <strong>{{ row.name }}</strong>
+          <small>{{ row.why }}</small>
+        </div>
+        <div
+          v-for="product in products"
+          :key="`${row.name}-${product.id}`"
+          class="features-compare-mark"
+          :class="markClass(row.values[product.id])"
+          :title="typeof row.values[product.id] === 'string' ? row.values[product.id] : undefined"
+          role="cell"
+        >
+          <span :aria-label="markLabel(row.values[product.id])">
+            {{ markText(row.values[product.id]) }}
+          </span>
+        </div>
       </div>
-    </div>
+    </template>
   </div>
+  <p class="features-compare-legend">✓ yes · ~ partly (hover for details) · ✕ no. Checked against each project's README and site in November 2026.</p>
 </template>

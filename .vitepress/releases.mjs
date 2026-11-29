@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const REPO = "Nerdy-Technician/JellyGlance";
+const REPO = "JellyGlance/Server";
 const API_URL = `https://api.github.com/repos/${REPO}/releases`;
 const ATOM_URL = `https://github.com/${REPO}/releases.atom`;
 const RELEASES_URL = `https://github.com/${REPO}/releases`;

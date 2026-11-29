@@ -1,6 +1,6 @@
 # JellyGlance Website
 
-Source for the JellyGlance product site at [jellyglance.com](https://jellyglance.com), built with VitePress. The app itself lives in [Nerdy-Technician/JellyGlance](https://github.com/Nerdy-Technician/JellyGlance). 
+Source for the JellyGlance product site at [jellyglance.com](https://jellyglance.com), built with VitePress. The app itself lives in [JellyGlance/Server](https://github.com/JellyGlance/Server). 
 
 ## Widget changes: open the Website PR first
 
