@@ -3,13 +3,28 @@
   "name": "JellyGlance Jellyfin jobs",
   "description": "Jellyfin scheduled task state.",
   "iconUrl": "https://jellyglance.com/project-logo.png",
-  "url": "http://jellyglance:3000/api/widgets/jellyfin-jobs",
-  "authType": "apiKeyHeader",
-  "headerName": "x-api-token",
-  "method": "GET",
-  "displayType": "customJsx",
-  "displayConfig": {
-    "type": "customJsx",
-    "template": "<Stack gap=\"xs\" p=\"xs\" h=\"100%\">\n  <Group justify=\"space-between\" align=\"center\" wrap=\"nowrap\" gap=\"xs\" pr={36}>\n    <Group gap=\"xs\" wrap=\"nowrap\" miw={0}>\n      <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n      <Stack gap={0} miw={0}>\n        <Text fw={800} size=\"sm\" truncate>Jellyfin jobs</Text>\n        <Text size=\"xs\" c=\"dimmed\" truncate>{data.running} running</Text>\n      </Stack>\n    </Group>\n    <Box style={{ flexShrink: 0 }}><Badge variant=\"light\" color={data.ok ? \"teal\" : \"red\"}>{data.ok ? \"Clear\" : String(data.failed) + \" failed\"}</Badge></Box>\n  </Group>\n  <Stack gap=\"sm\" flex={1} mih={0} style={{ overflowY: \"auto\" }}>\n  <Box flex={1} mih={0} style={{ display: \"grid\", gridTemplateColumns: \"repeat(auto-fit, minmax(max(96px, calc((100% - 12px) / 3)), 1fr))\", gridAutoRows: \"minmax(44px, 1fr)\", gap: 6 }}>\n    <Card withBorder radius=\"md\" miw={0} style={{ justifyContent: \"center\", padding: \"6px 10px\" }}><Text size=\"xs\" c=\"blue\" truncate>Running</Text><Text fw={800} size=\"xl\" truncate>{data.running}</Text></Card>\n    <Card withBorder radius=\"md\" miw={0} style={{ justifyContent: \"center\", padding: \"6px 10px\" }}><Text size=\"xs\" c=\"red\" truncate>Failed</Text><Text fw={800} size=\"xl\" truncate>{data.failed}</Text></Card>\n  </Box>\n  <Stack gap=\"xs\">\n    {data.items.map((row) =>\n      <Card withBorder radius=\"md\" p=\"xs\">\n        <Group justify=\"space-between\">\n          <Text size=\"sm\">{row.name}</Text>\n          <Text size=\"xs\" c=\"dimmed\">{row.state}</Text>\n        </Group>\n      </Card>\n    )}\n  </Stack>\n  </Stack>\n</Stack>"
-  }
+  "sources": {
+    "default": {
+      "name": "JellyGlance",
+      "baseUrl": "http://jellyglance:3000",
+      "auth": {
+        "type": "apiKeyHeader",
+        "name": "x-api-token"
+      }
+    }
+  },
+  "requests": {
+    "glance": {
+      "source": "default",
+      "kind": "query",
+      "method": "GET",
+      "path": "/api/widgets/jellyfin-jobs",
+      "trigger": "load",
+      "auth": "inherit",
+      "permission": "view",
+      "cacheSeconds": 30
+    }
+  },
+  "options": {},
+  "template": "<Stack gap={8} p={8} h=\"100%\">\n  {data.glance?.banner ? <BackgroundImage src={data.glance?.banner} radius=\"md\" style={{ flexShrink: 0, backgroundPosition: \"center 30%\" }}>\n    <Box p={8} style={{ borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(90deg, rgba(12, 12, 18, 0.9) 0%, rgba(12, 12, 18, 0.6) 60%, rgba(12, 12, 18, 0.15) 100%)\" }}>\n      <Group justify=\"space-between\" wrap=\"wrap\" gap={6} style={{ rowGap: \"calc(0.25rem * var(--mantine-scale, 1))\" }}>\n        <Group gap={8} wrap=\"nowrap\" miw={0} style={{ flex: \"1 1 0\", minWidth: \"calc(6rem * var(--mantine-scale, 1))\" }}>\n          <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n          <Stack gap={0} miw={0}>\n            <Text fw={800} size=\"sm\" lh={1.2} c=\"white\" truncate>Jellyfin tasks</Text>\n            <Text size=\"xs\" lh={1.25} c=\"rgba(255, 255, 255, 0.72)\" truncate>{data.glance?.jobs} scheduled tasks</Text>\n          </Stack>\n        </Group>\n        <Box style={{ flexShrink: 0 }}><Badge size=\"sm\" variant=\"light\" color={data.glance?.ok ? (data.glance?.running ? \"blue\" : \"teal\") : \"red\"}>{data.glance?.ok ? (data.glance?.running ? String(data.glance?.running) + \" running\" : \"Idle\") : String(data.glance?.failed) + \" failed\"}</Badge></Box>\n      </Group>\n    </Box>\n  </BackgroundImage> : <Box style={{ flexShrink: 0, borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(135deg, rgba(34, 139, 230, 0.55), rgba(34, 139, 230, 0.12))\" }}>\n    <Box p={8} style={{ borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(90deg, rgba(12, 12, 18, 0.9) 0%, rgba(12, 12, 18, 0.6) 60%, rgba(12, 12, 18, 0.15) 100%)\" }}>\n      <Group justify=\"space-between\" wrap=\"wrap\" gap={6} style={{ rowGap: \"calc(0.25rem * var(--mantine-scale, 1))\" }}>\n        <Group gap={8} wrap=\"nowrap\" miw={0} style={{ flex: \"1 1 0\", minWidth: \"calc(6rem * var(--mantine-scale, 1))\" }}>\n          <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n          <Stack gap={0} miw={0}>\n            <Text fw={800} size=\"sm\" lh={1.2} c=\"white\" truncate>Jellyfin tasks</Text>\n            <Text size=\"xs\" lh={1.25} c=\"rgba(255, 255, 255, 0.72)\" truncate>{data.glance?.jobs} scheduled tasks</Text>\n          </Stack>\n        </Group>\n        <Box style={{ flexShrink: 0 }}><Badge size=\"sm\" variant=\"light\" color={data.glance?.ok ? (data.glance?.running ? \"blue\" : \"teal\") : \"red\"}>{data.glance?.ok ? (data.glance?.running ? String(data.glance?.running) + \" running\" : \"Idle\") : String(data.glance?.failed) + \" failed\"}</Badge></Box>\n      </Group>\n    </Box>\n  </Box>}\n  <Stack gap={8} flex={1} mih={0} style={{ overflowY: \"auto\" }}>\n  <Stack gap={0}>\n    {data.glance?.items?.map((row) =>\n      <Group wrap=\"nowrap\" gap={8} py={5} style={{ borderBottom: \"1px solid rgba(128, 128, 128, 0.14)\" }}>\n        <Box style={{ width: \"calc(0.5rem * var(--mantine-scale, 1))\", height: \"calc(0.5rem * var(--mantine-scale, 1))\", borderRadius: 999, flexShrink: 0, background: row.result !== \"Failed\" ? \"var(--mantine-color-blue-6)\" : \"var(--mantine-color-red-6)\" }} />\n        <Text size=\"sm\" lh={1.3} truncate style={{ flex: 1, minWidth: 0 }}>{row.name}</Text>\n        <Text size=\"xs\" c=\"dimmed\" lh={1.3} truncate style={{ flexShrink: 0, maxWidth: \"45%\" }}>{row.state}</Text>\n        \n      </Group>\n    )}\n    {data.glance?.items?.length ? null : <Text size=\"xs\" c=\"dimmed\" ta=\"center\" py={6}>No tasks</Text>}\n  </Stack>\n  </Stack>\n</Stack>"
 }

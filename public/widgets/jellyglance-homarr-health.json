@@ -3,13 +3,28 @@
   "name": "JellyGlance health",
   "description": "Glance heartbeat and ops digest status.",
   "iconUrl": "https://jellyglance.com/project-logo.png",
-  "url": "http://jellyglance:3000/api/widgets/health",
-  "authType": "apiKeyHeader",
-  "headerName": "x-api-token",
-  "method": "GET",
-  "displayType": "customJsx",
-  "displayConfig": {
-    "type": "customJsx",
-    "template": "<Stack gap=\"xs\" p=\"xs\" h=\"100%\">\n  <Group justify=\"space-between\" align=\"center\" wrap=\"nowrap\" gap=\"xs\" pr={36}>\n    <Group gap=\"xs\" wrap=\"nowrap\" miw={0}>\n      <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n      <Stack gap={0} miw={0}>\n        <Text fw={800} size=\"sm\" truncate>JellyGlance</Text>\n        <Text size=\"xs\" c=\"dimmed\" truncate>{data.jellyfinName} {data.jellyfinVersion}</Text>\n      </Stack>\n    </Group>\n    <Box style={{ flexShrink: 0 }}><Badge variant=\"light\" color={data.jellyglance ? \"teal\" : \"red\"}>{data.jellyglance ? \"Online\" : \"Down\"}</Badge></Box>\n  </Group>\n  <Stack gap=\"sm\" flex={1} mih={0} style={{ overflowY: \"auto\" }}>\n  <Card withBorder radius=\"md\" p=\"sm\">\n    <Group justify=\"space-between\">\n      <Text size=\"sm\">Ops digest</Text>\n      <Badge variant=\"light\" color={data.digestOk ? \"teal\" : \"orange\"}>\n        {data.digestOk ? \"Clear\" : String(data.digest) + \" items\"}\n      </Badge>\n    </Group>\n  </Card>\n  </Stack>\n</Stack>"
-  }
+  "sources": {
+    "default": {
+      "name": "JellyGlance",
+      "baseUrl": "http://jellyglance:3000",
+      "auth": {
+        "type": "apiKeyHeader",
+        "name": "x-api-token"
+      }
+    }
+  },
+  "requests": {
+    "glance": {
+      "source": "default",
+      "kind": "query",
+      "method": "GET",
+      "path": "/api/widgets/health",
+      "trigger": "load",
+      "auth": "inherit",
+      "permission": "view",
+      "cacheSeconds": 30
+    }
+  },
+  "options": {},
+  "template": "<Stack gap={8} p={8} h=\"100%\">\n  {data.glance?.banner ? <BackgroundImage src={data.glance?.banner} radius=\"md\" style={{ flexShrink: 0, backgroundPosition: \"center 30%\" }}>\n    <Box p={8} style={{ borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(90deg, rgba(12, 12, 18, 0.9) 0%, rgba(12, 12, 18, 0.6) 60%, rgba(12, 12, 18, 0.15) 100%)\" }}>\n      <Group justify=\"space-between\" wrap=\"wrap\" gap={6} style={{ rowGap: \"calc(0.25rem * var(--mantine-scale, 1))\" }}>\n        <Group gap={8} wrap=\"nowrap\" miw={0} style={{ flex: \"1 1 0\", minWidth: \"calc(6rem * var(--mantine-scale, 1))\" }}>\n          <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n          <Stack gap={0} miw={0}>\n            <Text fw={800} size=\"sm\" lh={1.2} c=\"white\" truncate>Server health</Text>\n            <Text size=\"xs\" lh={1.25} c=\"rgba(255, 255, 255, 0.72)\" truncate>{data.glance?.jellyfinName} {data.glance?.jellyfinVersion}</Text>\n          </Stack>\n        </Group>\n        <Box style={{ flexShrink: 0 }}><Badge size=\"sm\" variant=\"light\" color={data.glance?.jellyglance ? \"teal\" : \"red\"}>{data.glance?.jellyglance ? \"Online\" : \"Down\"}</Badge></Box>\n      </Group>\n    </Box>\n  </BackgroundImage> : <Box style={{ flexShrink: 0, borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(135deg, rgba(64, 192, 87, 0.55), rgba(64, 192, 87, 0.12))\" }}>\n    <Box p={8} style={{ borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(90deg, rgba(12, 12, 18, 0.9) 0%, rgba(12, 12, 18, 0.6) 60%, rgba(12, 12, 18, 0.15) 100%)\" }}>\n      <Group justify=\"space-between\" wrap=\"wrap\" gap={6} style={{ rowGap: \"calc(0.25rem * var(--mantine-scale, 1))\" }}>\n        <Group gap={8} wrap=\"nowrap\" miw={0} style={{ flex: \"1 1 0\", minWidth: \"calc(6rem * var(--mantine-scale, 1))\" }}>\n          <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n          <Stack gap={0} miw={0}>\n            <Text fw={800} size=\"sm\" lh={1.2} c=\"white\" truncate>Server health</Text>\n            <Text size=\"xs\" lh={1.25} c=\"rgba(255, 255, 255, 0.72)\" truncate>{data.glance?.jellyfinName} {data.glance?.jellyfinVersion}</Text>\n          </Stack>\n        </Group>\n        <Box style={{ flexShrink: 0 }}><Badge size=\"sm\" variant=\"light\" color={data.glance?.jellyglance ? \"teal\" : \"red\"}>{data.glance?.jellyglance ? \"Online\" : \"Down\"}</Badge></Box>\n      </Group>\n    </Box>\n  </Box>}\n  <Stack gap={8} flex={1} mih={0} style={{ overflowY: \"auto\" }}>\n  <Stack gap={0}>\n    <Group wrap=\"nowrap\" gap={8} py={5} style={{ borderBottom: \"1px solid rgba(128, 128, 128, 0.14)\" }}>\n      <Box style={{ width: \"calc(0.5rem * var(--mantine-scale, 1))\", height: \"calc(0.5rem * var(--mantine-scale, 1))\", borderRadius: 999, flexShrink: 0, background: data.glance?.jellyglance ? \"var(--mantine-color-teal-6)\" : \"var(--mantine-color-red-6)\" }} />\n      <Text size=\"sm\" style={{ flex: 1 }}>JellyGlance</Text>\n      <Text size=\"xs\" c=\"dimmed\">{data.glance?.jellyglance ? \"Running\" : \"Down\"}</Text>\n    </Group>\n    <Group wrap=\"nowrap\" gap={8} py={5} style={{ borderBottom: \"1px solid rgba(128, 128, 128, 0.14)\" }}>\n      <Box style={{ width: \"calc(0.5rem * var(--mantine-scale, 1))\", height: \"calc(0.5rem * var(--mantine-scale, 1))\", borderRadius: 999, flexShrink: 0, background: data.glance?.jellyfinOk ? \"var(--mantine-color-teal-6)\" : \"var(--mantine-color-red-6)\" }} />\n      <Text size=\"sm\" style={{ flex: 1 }}>Jellyfin</Text>\n      <Text size=\"xs\" c=\"dimmed\">{data.glance?.jellyfinVersion}</Text>\n    </Group>\n    <Group wrap=\"nowrap\" gap={8} py={5}>\n      <Box style={{ width: \"calc(0.5rem * var(--mantine-scale, 1))\", height: \"calc(0.5rem * var(--mantine-scale, 1))\", borderRadius: 999, flexShrink: 0, background: data.glance?.digestOk ? \"var(--mantine-color-teal-6)\" : \"var(--mantine-color-orange-6)\" }} />\n      <Text size=\"sm\" style={{ flex: 1 }}>Ops digest</Text>\n      <Text size=\"xs\" c=\"dimmed\">{data.glance?.digestOk ? \"Clear\" : String(data.glance?.digest) + \" items\"}</Text>\n    </Group>\n  </Stack>\n  </Stack>\n</Stack>"
 }
