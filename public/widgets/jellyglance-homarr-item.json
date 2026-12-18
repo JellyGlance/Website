@@ -1,15 +1,37 @@
 {
   "$schema": "homarr-custom-widget-v2",
   "name": "JellyGlance item",
-  "description": "One title across Jellyfin, Seerr, Arr, and downloads. Replace ITEM_ID.",
+  "description": "One title across Jellyfin, Seerr, Arr, and downloads. Set the Jellyfin item ID in the widget options.",
   "iconUrl": "https://jellyglance.com/project-logo.png",
-  "url": "http://jellyglance:3000/api/item-glance/ITEM_ID",
-  "authType": "apiKeyHeader",
-  "headerName": "x-api-token",
-  "method": "GET",
-  "displayType": "customJsx",
-  "displayConfig": {
-    "type": "customJsx",
-    "template": "<Stack gap=\"xs\" p=\"xs\" h=\"100%\">\n  <Group justify=\"space-between\" align=\"center\" wrap=\"nowrap\" gap=\"xs\" pr={36}>\n    <Group gap=\"xs\" wrap=\"nowrap\" miw={0}>\n      <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n      <Stack gap={0} miw={0}>\n        <Text fw={800} size=\"sm\" truncate>Item glance</Text>\n        <Text size=\"xs\" c=\"dimmed\" truncate>{data.item.library}</Text>\n      </Stack>\n    </Group>\n    <Box style={{ flexShrink: 0 }}><Badge variant=\"light\" color=\"violet\">{data.item.type}</Badge></Box>\n  </Group>\n  <Stack gap=\"sm\" flex={1} mih={0} style={{ overflowY: \"auto\" }}>\n  <Card withBorder radius=\"md\" p=\"sm\">\n    <Text fw={800}>{data.item.name}</Text>\n    <Text size=\"xs\" c=\"dimmed\">{data.item.year}</Text>\n  </Card>\n  </Stack>\n</Stack>"
-  }
+  "sources": {
+    "default": {
+      "name": "JellyGlance",
+      "baseUrl": "http://jellyglance:3000",
+      "auth": {
+        "type": "apiKeyHeader",
+        "name": "x-api-token"
+      }
+    }
+  },
+  "requests": {
+    "glance": {
+      "source": "default",
+      "kind": "query",
+      "method": "GET",
+      "path": "/api/item-glance/{option:itemId}",
+      "trigger": "load",
+      "auth": "inherit",
+      "permission": "view",
+      "cacheSeconds": 30
+    }
+  },
+  "options": {
+    "itemId": {
+      "label": "Jellyfin item ID",
+      "description": "The id from the item's Jellyfin URL.",
+      "control": "text",
+      "default": ""
+    }
+  },
+  "template": "<Stack gap={8} p={8} h=\"100%\">\n  {data.glance?.banner ? <BackgroundImage src={data.glance?.banner} radius=\"md\" style={{ flexShrink: 0, backgroundPosition: \"center 30%\" }}>\n    <Box p={8} style={{ borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(90deg, rgba(12, 12, 18, 0.9) 0%, rgba(12, 12, 18, 0.6) 60%, rgba(12, 12, 18, 0.15) 100%)\" }}>\n      <Group justify=\"space-between\" wrap=\"wrap\" gap={6} style={{ rowGap: \"calc(0.25rem * var(--mantine-scale, 1))\" }}>\n        <Group gap={8} wrap=\"nowrap\" miw={0} style={{ flex: \"1 1 0\", minWidth: \"calc(6rem * var(--mantine-scale, 1))\" }}>\n          <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n          <Stack gap={0} miw={0}>\n            <Text fw={800} size=\"sm\" lh={1.2} c=\"white\" truncate>Item glance</Text>\n            <Text size=\"xs\" lh={1.25} c=\"rgba(255, 255, 255, 0.72)\" truncate>{data.glance?.item?.library}</Text>\n          </Stack>\n        </Group>\n        <Box style={{ flexShrink: 0 }}><Badge size=\"sm\" variant=\"light\" color={\"violet\"}>{data.glance?.item?.type}</Badge></Box>\n      </Group>\n    </Box>\n  </BackgroundImage> : <Box style={{ flexShrink: 0, borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(135deg, rgba(190, 75, 219, 0.55), rgba(190, 75, 219, 0.12))\" }}>\n    <Box p={8} style={{ borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(90deg, rgba(12, 12, 18, 0.9) 0%, rgba(12, 12, 18, 0.6) 60%, rgba(12, 12, 18, 0.15) 100%)\" }}>\n      <Group justify=\"space-between\" wrap=\"wrap\" gap={6} style={{ rowGap: \"calc(0.25rem * var(--mantine-scale, 1))\" }}>\n        <Group gap={8} wrap=\"nowrap\" miw={0} style={{ flex: \"1 1 0\", minWidth: \"calc(6rem * var(--mantine-scale, 1))\" }}>\n          <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n          <Stack gap={0} miw={0}>\n            <Text fw={800} size=\"sm\" lh={1.2} c=\"white\" truncate>Item glance</Text>\n            <Text size=\"xs\" lh={1.25} c=\"rgba(255, 255, 255, 0.72)\" truncate>{data.glance?.item?.library}</Text>\n          </Stack>\n        </Group>\n        <Box style={{ flexShrink: 0 }}><Badge size=\"sm\" variant=\"light\" color={\"violet\"}>{data.glance?.item?.type}</Badge></Box>\n      </Group>\n    </Box>\n  </Box>}\n  <Stack gap={8} flex={1} mih={0} style={{ overflowY: \"auto\" }}>\n  <Box style={{ minWidth: 0, padding: \"calc(0.25rem * var(--mantine-scale, 1)) calc(0.5rem * var(--mantine-scale, 1))\", borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"rgba(128, 128, 128, 0.08)\", border: \"1px solid rgba(128, 128, 128, 0.16)\" }}>\n    <Text fw={700} size=\"sm\" truncate>{data.glance?.item?.name}</Text>\n    <Text size=\"xs\" c=\"dimmed\">{data.glance?.item?.year}</Text>\n  </Box>\n  </Stack>\n</Stack>"
 }
