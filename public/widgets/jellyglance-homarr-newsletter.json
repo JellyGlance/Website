@@ -3,13 +3,28 @@
   "name": "JellyGlance newsletter",
   "description": "Newsletter last send and next digest.",
   "iconUrl": "https://jellyglance.com/project-logo.png",
-  "url": "http://jellyglance:3000/api/widgets/newsletter",
-  "authType": "apiKeyHeader",
-  "headerName": "x-api-token",
-  "method": "GET",
-  "displayType": "customJsx",
-  "displayConfig": {
-    "type": "customJsx",
-    "template": "<Stack gap=\"xs\" p=\"xs\" h=\"100%\">\n  <Group justify=\"space-between\" align=\"center\" wrap=\"nowrap\" gap=\"xs\" pr={36}>\n    <Group gap=\"xs\" wrap=\"nowrap\" miw={0}>\n      <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n      <Stack gap={0} miw={0}>\n        <Text fw={800} size=\"sm\" truncate>Newsletter</Text>\n        <Text size=\"xs\" c=\"dimmed\" truncate>{data.nextName}</Text>\n      </Stack>\n    </Group>\n    <Box style={{ flexShrink: 0 }}><Badge variant=\"light\" color={data.lastOk ? \"teal\" : \"red\"}>{data.lastOk ? \"Sent\" : \"Failed\"}</Badge></Box>\n  </Group>\n  <Stack gap=\"sm\" flex={1} mih={0} style={{ overflowY: \"auto\" }}>\n  <Box flex={1} mih={0} style={{ display: \"grid\", gridTemplateColumns: \"repeat(auto-fit, minmax(max(96px, calc((100% - 12px) / 3)), 1fr))\", gridAutoRows: \"minmax(44px, 1fr)\", gap: 6 }}>\n    <Card withBorder radius=\"md\" miw={0} style={{ justifyContent: \"center\", padding: \"6px 10px\" }}><Text size=\"xs\" c=\"teal\" truncate>Last</Text><Text fw={800} size=\"xl\" truncate>{data.lastAt}</Text></Card>\n    <Card withBorder radius=\"md\" miw={0} style={{ justifyContent: \"center\", padding: \"6px 10px\" }}><Text size=\"xs\" c=\"blue\" truncate>Next</Text><Text fw={800} size=\"xl\" truncate>{data.nextAt}</Text></Card>\n    <Card withBorder radius=\"md\" miw={0} style={{ justifyContent: \"center\", padding: \"6px 10px\" }}><Text size=\"xs\" c=\"violet\" truncate>Campaigns</Text><Text fw={800} size=\"xl\" truncate>{data.campaigns}</Text></Card>\n    <Card withBorder radius=\"md\" miw={0} style={{ justifyContent: \"center\", padding: \"6px 10px\" }}><Text size=\"xs\" c=\"orange\" truncate>Frequency</Text><Text fw={800} size=\"xl\" truncate>{data.frequency}</Text></Card>\n  </Box>\n  </Stack>\n</Stack>"
-  }
+  "sources": {
+    "default": {
+      "name": "JellyGlance",
+      "baseUrl": "http://jellyglance:3000",
+      "auth": {
+        "type": "apiKeyHeader",
+        "name": "x-api-token"
+      }
+    }
+  },
+  "requests": {
+    "glance": {
+      "source": "default",
+      "kind": "query",
+      "method": "GET",
+      "path": "/api/widgets/newsletter",
+      "trigger": "load",
+      "auth": "inherit",
+      "permission": "view",
+      "cacheSeconds": 30
+    }
+  },
+  "options": {},
+  "template": "<Stack gap={8} p={8} h=\"100%\">\n  {data.glance?.banner ? <BackgroundImage src={data.glance?.banner} radius=\"md\" style={{ flexShrink: 0, backgroundPosition: \"center 30%\" }}>\n    <Box p={8} style={{ borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(90deg, rgba(12, 12, 18, 0.9) 0%, rgba(12, 12, 18, 0.6) 60%, rgba(12, 12, 18, 0.15) 100%)\" }}>\n      <Group justify=\"space-between\" wrap=\"wrap\" gap={6} style={{ rowGap: \"calc(0.25rem * var(--mantine-scale, 1))\" }}>\n        <Group gap={8} wrap=\"nowrap\" miw={0} style={{ flex: \"1 1 0\", minWidth: \"calc(6rem * var(--mantine-scale, 1))\" }}>\n          <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n          <Stack gap={0} miw={0}>\n            <Text fw={800} size=\"sm\" lh={1.2} c=\"white\" truncate>Newsletter</Text>\n            <Text size=\"xs\" lh={1.25} c=\"rgba(255, 255, 255, 0.72)\" truncate>{data.glance?.campaigns} campaigns · {data.glance?.frequency}</Text>\n          </Stack>\n        </Group>\n        <Box style={{ flexShrink: 0 }}><Badge size=\"sm\" variant=\"light\" color={data.glance?.lastOk ? \"teal\" : \"red\"}>{data.glance?.lastOk ? \"Last send OK\" : \"Last send failed\"}</Badge></Box>\n      </Group>\n    </Box>\n  </BackgroundImage> : <Box style={{ flexShrink: 0, borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(135deg, rgba(18, 184, 134, 0.55), rgba(18, 184, 134, 0.12))\" }}>\n    <Box p={8} style={{ borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(90deg, rgba(12, 12, 18, 0.9) 0%, rgba(12, 12, 18, 0.6) 60%, rgba(12, 12, 18, 0.15) 100%)\" }}>\n      <Group justify=\"space-between\" wrap=\"wrap\" gap={6} style={{ rowGap: \"calc(0.25rem * var(--mantine-scale, 1))\" }}>\n        <Group gap={8} wrap=\"nowrap\" miw={0} style={{ flex: \"1 1 0\", minWidth: \"calc(6rem * var(--mantine-scale, 1))\" }}>\n          <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n          <Stack gap={0} miw={0}>\n            <Text fw={800} size=\"sm\" lh={1.2} c=\"white\" truncate>Newsletter</Text>\n            <Text size=\"xs\" lh={1.25} c=\"rgba(255, 255, 255, 0.72)\" truncate>{data.glance?.campaigns} campaigns · {data.glance?.frequency}</Text>\n          </Stack>\n        </Group>\n        <Box style={{ flexShrink: 0 }}><Badge size=\"sm\" variant=\"light\" color={data.glance?.lastOk ? \"teal\" : \"red\"}>{data.glance?.lastOk ? \"Last send OK\" : \"Last send failed\"}</Badge></Box>\n      </Group>\n    </Box>\n  </Box>}\n  <Stack gap={8} flex={1} mih={0} style={{ overflowY: \"auto\" }}>\n  <Box style={{ flexShrink: 0, display: \"grid\", gridTemplateColumns: \"repeat(auto-fit, minmax(calc(5rem * var(--mantine-scale, 1)), 1fr))\", gap: \"calc(0.375rem * var(--mantine-scale, 1))\" }}>\n    <Box style={{ minWidth: 0, padding: \"calc(0.3125rem * var(--mantine-scale, 1)) calc(0.5rem * var(--mantine-scale, 1))\", borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"rgba(128, 128, 128, 0.07)\", borderLeft: \"calc(0.1875rem * var(--mantine-scale, 1)) solid var(--mantine-color-teal-6)\" }}><Text size=\"xs\" c=\"dimmed\" lh={1.2} truncate>Last sent</Text><Text fw={800} size=\"lg\" lh={1.15} truncate>{data.glance?.lastAtLabel}</Text></Box>\n    <Box style={{ minWidth: 0, padding: \"calc(0.3125rem * var(--mantine-scale, 1)) calc(0.5rem * var(--mantine-scale, 1))\", borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"rgba(128, 128, 128, 0.07)\", borderLeft: \"calc(0.1875rem * var(--mantine-scale, 1)) solid var(--mantine-color-blue-6)\" }}><Text size=\"xs\" c=\"dimmed\" lh={1.2} truncate>Next</Text><Text fw={800} size=\"lg\" lh={1.15} truncate>{data.glance?.nextAtLabel}</Text></Box>\n  </Box>\n  </Stack>\n</Stack>"
 }

@@ -3,13 +3,28 @@
   "name": "JellyGlance libraries",
   "description": "Per-library sizes from JellyGlance.",
   "iconUrl": "https://jellyglance.com/project-logo.png",
-  "url": "http://jellyglance:3000/api/widgets/libraries",
-  "authType": "apiKeyHeader",
-  "headerName": "x-api-token",
-  "method": "GET",
-  "displayType": "customJsx",
-  "displayConfig": {
-    "type": "customJsx",
-    "template": "<Stack gap=\"xs\" p=\"xs\" h=\"100%\">\n  <Group justify=\"space-between\" align=\"center\" wrap=\"nowrap\" gap=\"xs\" pr={36}>\n    <Group gap=\"xs\" wrap=\"nowrap\" miw={0}>\n      <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n      <Stack gap={0} miw={0}>\n        <Text fw={800} size=\"sm\" truncate>Libraries</Text>\n        <Text size=\"xs\" c=\"dimmed\" truncate>{data.totalLabel}</Text>\n      </Stack>\n    </Group>\n    <Box style={{ flexShrink: 0 }}><Badge variant=\"light\" color=\"violet\">{data.totalLabel}</Badge></Box>\n  </Group>\n  <Stack gap=\"sm\" flex={1} mih={0} style={{ overflowY: \"auto\" }}>\n  <Table striped>\n    <Table.Thead>\n      <Table.Tr>\n        <Table.Th>Library</Table.Th>\n        <Table.Th>Size</Table.Th>\n        <Table.Th>Items</Table.Th>\n      </Table.Tr>\n    </Table.Thead>\n    <Table.Tbody>\n      {data.libraries.map((row) =>\n        <Table.Tr>\n          <Table.Td>{row.name}</Table.Td>\n          <Table.Td>{row.size}</Table.Td>\n          <Table.Td>{row.items}</Table.Td>\n        </Table.Tr>\n      )}\n    </Table.Tbody>\n  </Table>\n  </Stack>\n</Stack>"
-  }
+  "sources": {
+    "default": {
+      "name": "JellyGlance",
+      "baseUrl": "http://jellyglance:3000",
+      "auth": {
+        "type": "apiKeyHeader",
+        "name": "x-api-token"
+      }
+    }
+  },
+  "requests": {
+    "glance": {
+      "source": "default",
+      "kind": "query",
+      "method": "GET",
+      "path": "/api/widgets/libraries",
+      "trigger": "load",
+      "auth": "inherit",
+      "permission": "view",
+      "cacheSeconds": 30
+    }
+  },
+  "options": {},
+  "template": "<Stack gap={8} p={8} h=\"100%\">\n  {data.glance?.banner ? <BackgroundImage src={data.glance?.banner} radius=\"md\" style={{ flexShrink: 0, backgroundPosition: \"center 30%\" }}>\n    <Box p={8} style={{ borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(90deg, rgba(12, 12, 18, 0.9) 0%, rgba(12, 12, 18, 0.6) 60%, rgba(12, 12, 18, 0.15) 100%)\" }}>\n      <Group justify=\"space-between\" wrap=\"wrap\" gap={6} style={{ rowGap: \"calc(0.25rem * var(--mantine-scale, 1))\" }}>\n        <Group gap={8} wrap=\"nowrap\" miw={0} style={{ flex: \"1 1 0\", minWidth: \"calc(6rem * var(--mantine-scale, 1))\" }}>\n          <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n          <Stack gap={0} miw={0}>\n            <Text fw={800} size=\"sm\" lh={1.2} c=\"white\" truncate>Libraries</Text>\n            <Text size=\"xs\" lh={1.25} c=\"rgba(255, 255, 255, 0.72)\" truncate>{data.glance?.totalLabel} total</Text>\n          </Stack>\n        </Group>\n        \n      </Group>\n    </Box>\n  </BackgroundImage> : <Box style={{ flexShrink: 0, borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(135deg, rgba(18, 184, 134, 0.55), rgba(18, 184, 134, 0.12))\" }}>\n    <Box p={8} style={{ borderRadius: \"calc(0.5rem * var(--mantine-scale, 1))\", background: \"linear-gradient(90deg, rgba(12, 12, 18, 0.9) 0%, rgba(12, 12, 18, 0.6) 60%, rgba(12, 12, 18, 0.15) 100%)\" }}>\n      <Group justify=\"space-between\" wrap=\"wrap\" gap={6} style={{ rowGap: \"calc(0.25rem * var(--mantine-scale, 1))\" }}>\n        <Group gap={8} wrap=\"nowrap\" miw={0} style={{ flex: \"1 1 0\", minWidth: \"calc(6rem * var(--mantine-scale, 1))\" }}>\n          <Avatar src=\"https://jellyglance.com/project-logo.png\" size={24} radius=\"xl\" />\n          <Stack gap={0} miw={0}>\n            <Text fw={800} size=\"sm\" lh={1.2} c=\"white\" truncate>Libraries</Text>\n            <Text size=\"xs\" lh={1.25} c=\"rgba(255, 255, 255, 0.72)\" truncate>{data.glance?.totalLabel} total</Text>\n          </Stack>\n        </Group>\n        \n      </Group>\n    </Box>\n  </Box>}\n  <Stack gap={8} flex={1} mih={0} style={{ overflowY: \"auto\" }}>\n  <Stack gap={8}>\n    {data.glance?.libraries?.map((row) =>\n      <Stack gap={3}>\n        <Group justify=\"space-between\" wrap=\"nowrap\" gap={8}>\n          <Text size=\"sm\" fw={600} lh={1.25} truncate style={{ flex: 1, minWidth: 0 }}>{row.name}</Text>\n          <Text size=\"xs\" c=\"dimmed\" style={{ flexShrink: 0 }}>{row.items} items · {row.size}</Text>\n        </Group>\n        <Progress value={data.glance?.totalBytes ? (row.bytes / data.glance?.totalBytes) * 100 : 0} color=\"violet\" size=\"sm\" radius=\"xl\" />\n      </Stack>\n    )}\n    {data.glance?.libraries?.length ? null : <Text size=\"xs\" c=\"dimmed\" ta=\"center\" py={6}>No libraries yet</Text>}\n  </Stack>\n  </Stack>\n</Stack>"
 }
