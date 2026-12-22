@@ -49,7 +49,7 @@ const groups = [
       { name: "Webhooks and notifications", why: "Discord, ntfy, Telegram, and similar pings when something happens.", values: { jellyglance: true, jellystat: true, jellydash: true } },
       { name: "Email newsletters", why: "A weekly digest of new media and activity, per user if you like.", values: { jellyglance: true, jellystat: false, jellydash: false } },
       { name: "Jellyfin jobs and tasks", why: "Library scans and scheduled work from Glance.", values: { jellyglance: true, jellystat: false, jellydash: "Read-only task list" } },
-      { name: "Backups and restore", why: "Scheduled Portable, Database, or Full backups, copied to SMB, NFS, FTP, or SFTP, test-restored weekly, with a safety copy before every upgrade.", values: { jellyglance: true, jellystat: true, jellydash: false } },
+      { name: "Backups and restore", why: "Scheduled Portable, Database, or Full backups, copied to SMB, NFS, FTP, SFTP, WebDAV, or S3, test-restored weekly, with a safety copy before every upgrade.", values: { jellyglance: true, jellystat: true, jellydash: false } },
       { name: "Ask Blobbo", why: "A built-in helper that answers questions about your server and finds titles.", values: { jellyglance: true, jellystat: false, jellydash: false } }
     ]
   },
