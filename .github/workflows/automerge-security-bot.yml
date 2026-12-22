@@ -2,7 +2,8 @@
 #
 # Scope: only PRs opened by jellyglance-security-bot[bot] whose title matches
 # ^chore(\(.+\))?!?: , that are not drafts and that target the default branch.
-# Every other PR is left alone.
+# Every other PR is left alone, and so is a bot PR carrying any commit that
+# is not a verified commit by the bot itself.
 #
 # A PR is merged (merge commit, the repo's convention) only when, for its
 # current head SHA:
@@ -179,6 +180,20 @@ jobs:
                 continue;
               }
               const sha = pr.head.sha;
+
+              // Every commit must be a verified platform commit by the bot, so a
+              // commit pushed onto a Renovate branch by anyone else is never merged.
+              const commits = await github.paginate(github.rest.pulls.listCommits, { owner, repo, pull_number: pr.number, per_page: 100 });
+              const trusted =
+                commits.length > 0 &&
+                commits.length === pr.commits &&
+                commits[commits.length - 1].sha === sha &&
+                commits.every((c) => c.author?.login === botLogin && c.commit.verification?.verified === true);
+              if (!trusted) {
+                core.warning(`${label}: has commits not created and signed by ${botLogin}, leaving it for a manual merge.`);
+                continue;
+              }
+
               const problems = await evaluate(sha);
               if (problems.length > 0) {
                 core.info(`${label} @ ${sha.slice(0, 7)}: not merging:\n  - ${problems.join('\n  - ')}`);
