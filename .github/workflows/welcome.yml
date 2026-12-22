@@ -1,0 +1,165 @@
+name: Welcome
+
+# Branded JellyGlance Bot welcome on every new pull request and issue, posted
+# by JellyGlance Check Bot (never github-actions[bot]).
+# pull_request_target runs this file from main and never checks out PR code,
+# so it is safe for fork PRs; it only reads the PR and posts one comment.
+on:
+  pull_request_target:
+    types: [opened]
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+jobs:
+  welcome:
+    name: Welcome
+    # Skip bot authors (Renovate PRs, Dependency Dashboard, security alert issues).
+    if: >-
+      (github.event.pull_request.user.type || github.event.issue.user.type) != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Mint JellyGlance Check Bot token
+        id: bot
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
+        with:
+          app-id: ${{ secrets.CHECK_BOT_APP_ID }}
+          private-key: ${{ secrets.CHECK_BOT_PRIVATE_KEY }}
+
+      - name: Post welcome
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          github-token: ${{ steps.bot.outputs.token }}
+          script: |
+            const MARKER = '<!-- jellyglance-welcome -->';
+            const MAINTAINER = 'Nerdy-Technician';
+            const { owner, repo } = context.repo;
+            const repoUrl = `https://github.com/${owner}/${repo}`;
+            // Logo lives in the main JellyGlance repository.
+            const raw = 'https://raw.githubusercontent.com/JellyGlance/Server/main/.github/assets';
+            const appRepo = 'https://github.com/JellyGlance/Server';
+            const pr = context.payload.pull_request;
+            const issue = context.payload.issue;
+            const target = pr || issue;
+            const number = target.number;
+            const author = target.user.login;
+            const isMaintainer = author === MAINTAINER;
+
+            // Never post twice (e.g. a re-run).
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: number, per_page: 100,
+            });
+            if (comments.some((c) => (c.body || '').includes(MARKER))) {
+              core.info(`Welcome already posted on #${number}`);
+              return;
+            }
+
+            // For PRs, also mention whoever committed to the head branch.
+            const people = [author];
+            if (pr) {
+              try {
+                const commits = await github.paginate(github.rest.pulls.listCommits, {
+                  owner, repo, pull_number: number, per_page: 100,
+                });
+                for (const c of commits) {
+                  for (const u of [c.author, c.committer]) {
+                    if (!u || !u.login || u.type === 'Bot' || u.login === 'web-flow') continue;
+                    if (!people.includes(u.login)) people.push(u.login);
+                  }
+                }
+              } catch (error) {
+                core.info(`Could not list commits: ${error.message}`);
+              }
+            }
+            const mention = (list) => list.map((p) => `@${p}`).join(', ');
+            const cc = people.slice(1);
+
+            const header = [
+              MARKER,
+              '<p align="center">',
+              `  <a href="https://jellyglance.com/"><img src="${raw}/full-logo-transparent.png" alt="JellyGlance" width="280"></a>`,
+              '</p>',
+              '',
+            ];
+            const footer = [
+              '',
+              '---',
+              `<sub>🪼 <b>JellyGlance Bot</b> · <a href="https://jellyglance.com/">jellyglance.com</a> · <a href="${appRepo}/blob/main/SECURITY.md">Security policy</a> · <a href="${appRepo}">JellyGlance</a></sub>`,
+            ];
+
+            let body;
+            if (pr) {
+              const branch = `\`${pr.head.label}\` → \`${pr.base.ref}\``;
+              const review = isMaintainer
+                ? 'Self-review: merge once every check is green.'
+                : `@${MAINTAINER} has been assigned and will review it.`;
+              body = [
+                ...header,
+                `### 👋 Hey @${author}, thanks for the pull request!`,
+                '',
+                `> **JellyGlance Bot** here. I've picked up **#${number}** (${branch}).${cc.length ? ` Commits on this branch are from ${mention(people)}.` : ''}`,
+                '',
+                '#### 🧭 What happens next',
+                '',
+                '| | |',
+                '| :-- | :-- |',
+                '| 🤖 **Checks** | A **site build with link check**, **npm audit**, **workflow lint**, **secret scan**, **dependency review** and **CodeQL** run on every push. |',
+                '| 🏷️ **Labels** | Path and size labels are added automatically. |',
+                `| 👀 **Review** | ${review} |`,
+                '',
+                '<details>',
+                '<summary><b>✅ Before you ask for review</b></summary>',
+                '',
+                '- [ ] Title follows Conventional Commits (`feat:`, `fix:`, `chore:` …)',
+                '- [ ] One focused change per PR; the description explains the *why*',
+                '- [ ] `npm run build` passes and the link check is green',
+                '- [ ] New or changed screenshots are current and free of personal data',
+                '- [ ] No secrets, tokens or personal data in code, logs or screenshots',
+                '',
+                '</details>',
+                '',
+                `📚 [Docs](https://docs.jellyglance.com/) · 🧩 [Integrations](https://jellyglance.com/integrations) · 🗺️ [Roadmap](https://jellyglance.com/roadmap) · 🐛 [Issues](${repoUrl}/issues)`,
+                ...footer,
+              ];
+            } else {
+              const triage = isMaintainer
+                ? 'Logged for triage.'
+                : `@${MAINTAINER} has been assigned and will triage it.`;
+              body = [
+                ...header,
+                `### 👋 Hey @${author}, thanks for opening an issue!`,
+                '',
+                `> **JellyGlance Bot** here. **#${number}** is logged and on the radar for the website.`,
+                '',
+                '#### 🧭 What happens next',
+                '',
+                '| | |',
+                '| :-- | :-- |',
+                `| 🏷️ **Triage** | ${triage} |`,
+                '| 🔎 **Details** | The more of the template you fill in (page link, what is wrong or missing, screenshots), the faster this moves. App bugs belong in the [JellyGlance repo](' + appRepo + '/issues). |',
+                '| 🔔 **Updates** | You\'ll be notified here when there\'s progress or a question. |',
+                '',
+                `> [!IMPORTANT]`,
+                `> Found a security vulnerability? Please don't post details publicly. Follow the [security policy](${appRepo}/blob/main/SECURITY.md) instead.`,
+                '',
+                `📚 [Docs](https://docs.jellyglance.com/) · 🧩 [Integrations](https://jellyglance.com/integrations) · 🗺️ [Roadmap](https://jellyglance.com/roadmap) · 🚀 [Releases](${appRepo}/releases)`,
+                ...footer,
+              ];
+            }
+
+            // Issues: make sure the maintainer is assigned (PRs are assigned by PR Labeler).
+            if (issue && !(issue.assignees || []).some((a) => a.login === MAINTAINER)) {
+              try {
+                await github.rest.issues.addAssignees({
+                  owner, repo, issue_number: number, assignees: [MAINTAINER],
+                });
+              } catch (error) {
+                core.warning(`Could not assign ${MAINTAINER} (${error.status}): ${error.message}`);
+              }
+            }
+
+            await github.rest.issues.createComment({ owner, repo, issue_number: number, body: body.join('\n') });
+            core.info(`Welcomed ${mention(people)} on #${number}`);
