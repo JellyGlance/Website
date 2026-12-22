@@ -30,7 +30,8 @@ function htmlFiles(dir) {
 }
 
 function decode(value) {
-  return value.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+  // &amp; last, so "&amp;quot;" decodes to "&quot;" and not to a quote.
+  return value.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 }
 
 function linksIn(html) {
