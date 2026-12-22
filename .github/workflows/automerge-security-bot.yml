@@ -188,7 +188,14 @@ jobs:
                 commits.length > 0 &&
                 commits.length === pr.commits &&
                 commits[commits.length - 1].sha === sha &&
-                commits.every((c) => c.author?.login === botLogin && c.commit.verification?.verified === true);
+                commits.every((c) =>
+                  c.author?.login === botLogin &&
+                  c.author?.type === 'Bot' &&
+                  // Created and signed by GitHub for the app (platformCommit), not by a person.
+                  c.committer?.login === 'web-flow' &&
+                  c.commit.committer?.email === 'noreply@github.com' &&
+                  c.commit.verification?.verified === true &&
+                  c.commit.verification?.reason === 'valid');
               if (!trusted) {
                 core.warning(`${label}: has commits not created and signed by ${botLogin}, leaving it for a manual merge.`);
                 continue;
