@@ -318,6 +318,19 @@
   padding: 18px;
 }
 
+.latest-release-section-grid article > p {
+  margin: 10px 0 0;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+
+.latest-release-changelog summary {
+  margin-bottom: 14px;
+  color: var(--vp-c-text-1);
+  font-weight: 800;
+  cursor: pointer;
+}
+
 .latest-release-section-grid ul {
   display: grid;
   gap: 8px;
@@ -1479,6 +1492,18 @@
 .integration-card-grid p,
 .integration-access-grid span {
   color: var(--vp-c-text-2);
+}
+
+.integration-docs-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--vp-c-brand-1);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.integration-docs-link:hover {
+  text-decoration: underline;
 }
 
 .integration-service-card {

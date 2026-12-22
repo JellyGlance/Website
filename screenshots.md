@@ -1,3 +1,8 @@
+---
+title: Screenshots
+description: "Screenshots of JellyGlance: first-run setup, the dashboard, activity, requests, downloads, transcodes, users, statistics, Jellyfin jobs and Settings."
+---
+
 # Screenshots
 
 First-run setup, the daily dashboard, media activity, requests, downloads, transcodes, invites, users, statistics, Jellyfin jobs, and Settings.

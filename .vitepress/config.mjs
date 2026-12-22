@@ -5,6 +5,8 @@ import { getRepoStats } from "./stats.mjs";
 
 const siteBase = "/";
 const withBase = (path) => `${siteBase}${path.replace(/^\//, "")}`;
+const siteUrl = "https://jellyglance.com";
+const socialImage = `${siteUrl}/screenshots/home.png`;
 
 const { latestRelease: currentRelease, latestBetaRelease } = await getDocsReleases();
 const repoStats = await getRepoStats();
@@ -12,12 +14,13 @@ const roadmap = await getRoadmapProject();
 
 export default defineConfig({
   title: "JellyGlance",
-  description: "Modern Jellyfin command center for analytics, requests, health, and media control.",
+  description: "Self-hosted Jellyfin and Emby command center for live sessions, stats, requests, downloads, health, and media control.",
   base: siteBase,
   sitemap: {
-    hostname: "https://jellyglance.com"
+    hostname: siteUrl
   },
-  
+  lastUpdated: true,
+
   cleanUrls: true,
   srcExclude: ["README.md"],
   head: [
@@ -29,15 +32,28 @@ export default defineConfig({
     ["link", { rel: "icon", type: "image/png", sizes: "512x512", href: withBase("/icon-b-512.png") }],
     ["meta", { name: "theme-color", content: "#aa5cc3" }],
     ["meta", { name: "keywords", content: "JellyGlance,Jellyfin,dashboard,analytics,requests,Jellyseerr,Overseerr,self-hosted,media server,Quick Connect,Sonarr,Radarr,Lidarr,Bazarr,qBittorrent,Docker,PostgreSQL,React" }],
-    ["meta", { property: "og:title", content: "JellyGlance" }],
-    ["meta", { property: "og:description", content: "Modern Jellyfin analytics, requests, sessions, users, health, and webhooks." }],
-    ["meta", { property: "og:image", content: withBase("/screenshots/home.png") }],
+    ["meta", { property: "og:site_name", content: "JellyGlance" }],
+    ["meta", { property: "og:image", content: socialImage }],
     ["meta", { property: "og:type", content: "website" }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
-    ["meta", { name: "twitter:title", content: "JellyGlance" }],
-    ["meta", { name: "twitter:description", content: "Modern Jellyfin analytics, requests, sessions, users, health, and webhooks." }],
-    ["meta", { name: "twitter:image", content: withBase("/screenshots/home.png") }]
+    ["meta", { name: "twitter:image", content: socialImage }]
   ],
+  // Per-page social titles, descriptions and URLs, so shared links preview the page they point to.
+  transformHead({ pageData, siteData }) {
+    const pageTitle = pageData.frontmatter.title || pageData.title;
+    const title = pageTitle && pageTitle !== siteData.title ? `${pageTitle} | ${siteData.title}` : siteData.title;
+    const description = pageData.frontmatter.description || pageData.description || siteData.description;
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
+    const url = `${siteUrl}/${path}`;
+    return [
+      ["link", { rel: "canonical", href: url }],
+      ["meta", { property: "og:url", content: url }],
+      ["meta", { property: "og:title", content: title }],
+      ["meta", { property: "og:description", content: description }],
+      ["meta", { name: "twitter:title", content: title }],
+      ["meta", { name: "twitter:description", content: description }]
+    ];
+  },
   themeConfig: {
     logo: withBase("/project-logo.png"),
     siteTitle: "JellyGlance",

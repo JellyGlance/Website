@@ -6,6 +6,7 @@ const { theme } = useData();
 
 const release = computed(() => theme.value.latestRelease || {});
 const sections = computed(() => release.value.sections || []);
+const highlights = computed(() => release.value.highlights || []);
 const publishedDate = computed(() => {
   if (!release.value.publishedAt) return "Latest build";
   return new Intl.DateTimeFormat("en-GB", {
@@ -27,7 +28,28 @@ const publishedDate = computed(() => {
       <a :href="release.url" target="_blank" rel="noreferrer">Open on GitHub</a>
     </div>
 
-    <div v-if="sections.length" class="latest-release-section-grid">
+    <template v-if="highlights.length">
+      <div class="latest-release-section-grid">
+        <article v-for="item in highlights" :key="item.title">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.body }}</p>
+        </article>
+      </div>
+
+      <details v-if="sections.length" class="latest-release-changelog">
+        <summary>Full changelog</summary>
+        <div class="latest-release-section-grid">
+          <article v-for="section in sections" :key="section.title">
+            <h3>{{ section.title }}</h3>
+            <ul>
+              <li v-for="item in section.items" :key="item">{{ item }}</li>
+            </ul>
+          </article>
+        </div>
+      </details>
+    </template>
+
+    <div v-else-if="sections.length" class="latest-release-section-grid">
       <article v-for="section in sections" :key="section.title">
         <h3>{{ section.title }}</h3>
         <ul>

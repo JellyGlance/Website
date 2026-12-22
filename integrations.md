@@ -1,4 +1,6 @@
 ---
+title: Integrations
+description: "Connect Sonarr, Radarr, Lidarr, Bazarr, Jellyseerr, Overseerr, torrent and Usenet clients, Wizarr, Tdarr, Maintainerr and notification services to JellyGlance."
 pageClass: integrations-page
 ---
 
@@ -151,6 +153,7 @@ JellyGlance uses Jellyfin as the source of truth for media, users, artwork, sess
       <li>Import history from the Playback Reporting plugin on Jellyfin or Emby.</li>
     </ul>
     <p>Setting <code>IS_EMBY_API=true</code> or <code>false</code> in the environment locks the server type. Without it, the choice made in setup is used. When skipping the setup wizard with <code>JF_HOST</code> and <code>JF_API_KEY</code>, set <code>JF_SERVER_TYPE=emby</code> or leave it out to auto-detect.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/jellyfin/" target="_blank" rel="noreferrer">Docs</a>
   </div>
 </div>
 
@@ -163,26 +166,31 @@ JellyGlance uses Jellyfin as the source of truth for media, users, artwork, sess
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/wizarr.png" alt="">
     <h3>Wizarr</h3>
     <p>Create, copy, open, sync, and manage invite links directly from JellyGlance.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/wizarr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/tdarr.png" alt="">
     <h3>Tdarr</h3>
     <p>Track active transcodes, queued jobs, history, artwork, conversion details, and live progress.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/tdarr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/maintainerr.png" alt="">
     <h3>Maintainerr</h3>
     <p>Monitor cleanup collections, scheduled actions, recent activity, storage state, health, and reclaimable space.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/maintainerr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/webp/cleanuparr.webp" alt="">
     <h3>Cleanuparr</h3>
     <p>Show Cleanuparr stats and health, and receive its strike and cleanup events by pointing a Gotify notification provider at JellyGlance. Downloads Cleanuparr is already handling are tagged so you are not alerted twice; failed imports and repeated stalls still raise an alert.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/cleanuparr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/audiobookshelf.png" alt="">
     <h3>Audiobookshelf</h3>
     <p>See who is listening, recent sessions, library totals and newly added books under <strong>Server &gt; Audiobooks</strong>. Use an admin API token to include listening activity.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/audiobookshelf/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <span class="integration-text-icon" aria-hidden="true">Un</span>
@@ -213,6 +221,7 @@ JellyGlance uses Jellyfin as the source of truth for media, users, artwork, sess
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/sickchill.png" alt="">
     <h3>SickChill</h3>
     <p>Connect and health-check SickChill as optional TV automation. It does not sync the JellyGlance release calendar (use Sonarr for that).</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/sickchill/" target="_blank" rel="noreferrer">Docs</a>
   </article>
 </div>
 
@@ -229,11 +238,13 @@ Seerr apps live under <strong>Settings &gt; Integrations &gt; Seerr Apps</strong
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/jellyseerr.png" alt="">
     <h3>Jellyseerr</h3>
     <p>Bring request cards, poster metadata, requester context, availability checks, and approval actions into JellyGlance.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/jellyseerr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/overseerr.png" alt="">
     <h3>Overseerr</h3>
     <p>Handle request triage, source badges, status, and per-request actions without leaving the dashboard.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/jellyseerr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
 </div>
 
@@ -262,31 +273,37 @@ You can add more than one instance of each Arr app, such as a 4K or anime Radarr
     <img src="/icons/selfhst/sonarr.svg" alt="">
     <h3>Sonarr</h3>
     <p>Series automation for TV releases, monitored episodes, health checks, calendar entries, and import events.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/sonarr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <img src="/icons/selfhst/radarr.svg" alt="">
     <h3>Radarr</h3>
     <p>Movie automation for release dates, monitored items, health checks, calendar entries, and import events.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/radarr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <img src="/icons/selfhst/lidarr.svg" alt="">
     <h3>Lidarr</h3>
     <p>Music automation for release status, monitored artists and albums, calendar context, and health checks.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/lidarr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <img src="/icons/selfhst/readarr.svg" alt="">
     <h3>Readarr</h3>
     <p>Book automation on the same Arr calendar as Lidarr. Connect the URL and API key; Glance does not become a second Readarr editor.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/readarr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <img src="/icons/selfhst/bazarr.svg" alt="">
     <h3>Bazarr</h3>
     <p>Subtitle automation status and health checks alongside the rest of the media stack.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/bazarr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <img src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/prowlarr.png" alt="">
     <h3>Prowlarr</h3>
     <p>Indexer health and connected app sync status alongside the rest of the media automation stack.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/prowlarr/" target="_blank" rel="noreferrer">Docs</a>
   </article>
 </div>
 
@@ -298,7 +315,7 @@ Run <strong>Arr Calendar Sync</strong> from <strong>Settings &gt; Tasks</strong>
 
 ## Download Clients {#download-clients}
 
-Download clients live under <strong>Settings &gt; Integrations &gt; Download Clients</strong> and feed the dedicated <strong>Downloads</strong> page.
+Download clients live under <strong>Settings &gt; Integrations &gt; Download Clients</strong> and feed the dedicated <strong>Downloads</strong> page. Setup for every client is in the <a href="https://docs.jellyglance.com/integrations/download-clients/" target="_blank" rel="noreferrer">download clients docs</a>.
 
 <div class="integration-card-grid">
   <article>
@@ -335,6 +352,8 @@ The Downloads page supports magnet links, torrent URLs, and torrent file uploads
 <div data-lane="alerts">
 
 ## Notifications {#notifications}
+
+Webhook targets, message formats and per-event settings are covered in the <a href="https://docs.jellyglance.com/operations/notifications/" target="_blank" rel="noreferrer">notifications docs</a>.
 
 <div class="integration-card-grid two-up">
   <article>
@@ -381,11 +400,13 @@ Common event groups include:
     <span class="integration-text-icon" aria-hidden="true">Db</span>
     <h3>Tautulli Imports</h3>
     <p>Upload backups, preview history, skip duplicates, and manually match unmatched watch history to current Jellyfin media.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/imports/" target="_blank" rel="noreferrer">Docs</a>
   </article>
   <article>
     <span class="integration-text-icon" aria-hidden="true">Em</span>
     <h3>Newsletter Digest</h3>
     <p>Configure SMTP, generate previews, send tests, track send history, and deliver weekly or monthly JellyGlance summaries.</p>
+    <a class="integration-docs-link" href="https://docs.jellyglance.com/integrations/newsletter/" target="_blank" rel="noreferrer">Docs</a>
   </article>
 </div>
 
