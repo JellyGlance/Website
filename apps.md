@@ -77,14 +77,14 @@ These apps sign in to your own JellyGlance server. There is no cloud service in 
     <h3>JellyGlance Companion for Android</h3>
     <p>A native Android app with your server's streams, stats, requests, libraries, and health. Sign in with your JellyGlance account, using a password or Jellyfin Quick Connect.</p>
     <ul>
-      <li><strong>Home and Streams:</strong> health, what's playing, and today's numbers. Pause, resume, or seek a stream, message one viewer or everyone, or stop everything at once.</li>
+      <li><strong>Home and Streams:</strong> health, what's playing, and today's numbers. Pause, resume, or seek a stream, message one viewer or everyone, or stop everything at once. Stopping or messaging a stream first asks for your device's screen lock.</li>
       <li><strong>Requests:</strong> discover and request titles in Seerr, and approve, decline, or edit requests one at a time or in bulk.</li>
       <li><strong>Activity and Statistics:</strong> play history, recaps, timeline, transcodes, recently added titles, a calendar shaded by plays or watch time, this week against last week, and missing episodes with a Sonarr search button.</li>
       <li><strong>My Glance:</strong> continue watching, watchlist, favourites, achievements, and goals.</li>
       <li><strong>Admin tab:</strong> tasks, downloads, webhooks, backups, Wizarr invites, the repair hub, and Jellyfin scheduled tasks.</li>
       <li><strong>Widgets:</strong> 10 home-screen widgets in dark, light, or Material You: at a glance, now playing, pending requests with Approve all, server health, server load, recently added, upcoming, downloads, tonight, and storage. If the server stops answering, they say so instead of showing old numbers.</li>
       <li><strong>Notifications:</strong> new streams with who, what, and which device, requests you can approve or decline from the shade, and optional alerts for transcodes, low disk space, new episodes, a daily digest, and a weekly recap. Quiet hours silence everything overnight except server problems, and an alert history keeps track.</li>
-      <li><strong>Servers and sharing:</strong> keep several servers, each with its own sign-in, set up a second phone from a QR code, back up your settings, and use read-only mode on shared phones.</li>
+      <li><strong>Servers and sharing:</strong> keep several servers, each with its own sign-in, and set up a second phone from a QR code. Back up and restore your app preferences and server address; keys and sign-ins are never included. Read-only mode for shared phones hides approve, stop, message, and admin actions, and turning it off needs your screen lock.</li>
       <li><strong>Android extras:</strong> offline mode that shows the last data and how old it is, a Quick Settings tile, "Share to JellyGlance" from IMDb, TMDB, or Letterboxd, app lock, every JellyGlance theme, and 53 languages.</li>
     </ul>
     <p>Download the APK from GitHub Releases. After that, the app updates itself and checks each download against its SHA-256.</p>
