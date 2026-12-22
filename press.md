@@ -1,3 +1,8 @@
+---
+title: Press
+description: "JellyGlance mentions, videos, newsletter notes and community coverage."
+---
+
 # Press
 
 JellyGlance mentions, videos, newsletter notes, and community coverage.

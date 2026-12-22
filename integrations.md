@@ -1,4 +1,6 @@
 ---
+title: Integrations
+description: "Connect Sonarr, Radarr, Lidarr, Bazarr, Jellyseerr, Overseerr, torrent and Usenet clients, Wizarr, Tdarr, Maintainerr and notification services to JellyGlance."
 pageClass: integrations-page
 ---
 
