@@ -318,6 +318,19 @@
   padding: 18px;
 }
 
+.latest-release-section-grid article > p {
+  margin: 10px 0 0;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+
+.latest-release-changelog summary {
+  margin-bottom: 14px;
+  color: var(--vp-c-text-1);
+  font-weight: 800;
+  cursor: pointer;
+}
+
 .latest-release-section-grid ul {
   display: grid;
   gap: 8px;

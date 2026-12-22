@@ -6,6 +6,8 @@ const REPO = "JellyGlance/Server";
 const API_URL = `https://api.github.com/repos/${REPO}/releases`;
 const ATOM_URL = `https://github.com/${REPO}/releases.atom`;
 const RELEASES_URL = `https://github.com/${REPO}/releases`;
+// The in-app "What's new" notes, read at the release tag so they match the build.
+const WHATS_NEW_URL = (tag) => `https://raw.githubusercontent.com/${REPO}/${tag}/apps/web/src/whats-new.json`;
 const USER_AGENT = "JellyGlance-docs";
 const REQUEST_TIMEOUT_MS = 8000;
 
@@ -259,6 +261,38 @@ async function fetchAtomReleases() {
   return entries;
 }
 
+async function fetchHighlights(tag) {
+  const response = await fetch(WHATS_NEW_URL(tag), {
+    headers: { "User-Agent": USER_AGENT },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+  });
+  if (!response.ok) throw new Error(`whats-new.json request failed: ${response.status}`);
+  const notes = await response.json();
+  const entries = notes[parseVersion(tag).raw];
+  if (!Array.isArray(entries)) return [];
+  return entries
+    .filter((entry) => entry && entry.title && entry.body)
+    .map((entry) => ({ title: String(entry.title), body: String(entry.body) }));
+}
+
+// Highlights are optional: without them the page falls back to the GitHub changelog.
+async function withHighlights(release) {
+  if (!release.version) return release;
+  try {
+    return { ...release, highlights: await fetchHighlights(release.version) };
+  } catch (error) {
+    console.warn(`[docs] Could not load What's new for ${release.version}: ${error.message}`);
+    return release;
+  }
+}
+
+async function withPairHighlights(pair) {
+  return {
+    latestRelease: await withHighlights(pair.latestRelease),
+    latestBetaRelease: pair.latestBetaRelease
+  };
+}
+
 function pairFromList(releases) {
   const stable = pickStable(releases);
   const beta = pickNewerBeta(releases, stable);
@@ -277,14 +311,14 @@ export async function getDocsReleases() {
   const errors = [];
 
   try {
-    return pairFromList(await fetchApiReleases());
+    return await withPairHighlights(pairFromList(await fetchApiReleases()));
   } catch (error) {
     errors.push(`API: ${error.message}`);
     console.warn(`[docs] GitHub releases API failed, trying public feed: ${error.message}`);
   }
 
   try {
-    return pairFromList(await fetchAtomReleases());
+    return await withPairHighlights(pairFromList(await fetchAtomReleases()));
   } catch (error) {
     errors.push(`feed: ${error.message}`);
     console.warn(`[docs] GitHub releases feed failed: ${error.message}`);
