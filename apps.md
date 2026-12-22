@@ -75,7 +75,7 @@ These apps sign in to your own JellyGlance server. There is no cloud service in 
   <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/webp/android.webp" alt="">
   <div>
     <h3>JellyGlance Companion for Android</h3>
-    <p>A native Android app with your server's streams, stats, requests, libraries, and health. Sign in with your JellyGlance account, using a password or Jellyfin Quick Connect.</p>
+    <p>A native Android app with your server's streams, stats, requests, libraries, and health. Sign in with your JellyGlance account, using a password or Jellyfin Quick Connect. The app stays signed in for 7 days and renews itself while you use it.</p>
     <ul>
       <li><strong>Home and Streams:</strong> health, what's playing, and today's numbers. Send on-screen messages, or stop and pause streams.</li>
       <li><strong>Requests:</strong> discover and request titles in Seerr, and approve, decline, or edit requests one at a time or in bulk.</li>
@@ -109,4 +109,6 @@ These apps sign in to your own JellyGlance server. There is no cloud service in 
 
 ### Dashboard Widgets
 
-Already run Homepage or Homarr? JellyGlance serves widgets for both. Download the ready-made [Homepage YAML](/widgets/jellyglance-homepage.yaml) or [Homarr JSON](/widgets/jellyglance-homarr.json), and create a widgets-only API key under **Settings &gt; API keys**.
+Already run Homepage or Homarr? JellyGlance serves 36 ready-made widgets for both, from now playing and recently added to requests, downloads, calendar, storage, and health. Download the ready-made [Homepage YAML](/widgets/jellyglance-homepage.yaml) or [Homarr JSON](/widgets/jellyglance-homarr.json), and create a widgets-only API key under **Settings &gt; API keys**. The Homarr files never contain your key, and **Settings &gt; Homarr &amp; Homepage** previews every widget at small, wide, and tall sizes before you add it.
+
+With a Widgets + write key, widgets get buttons: pause or resume downloads, pause, resume, or stop a stream, and approve, decline, or retry requests. Widgets answer from a cache that JellyGlance warms at startup, so dashboards load straight away after a restart.

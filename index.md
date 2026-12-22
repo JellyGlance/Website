@@ -44,7 +44,7 @@ features:
   - title: Custom Dashboards
     details: Reorder widgets, tune kiosk mode, adjust density, choose widget sizes, and keep integration pages hidden until they are useful.
   - title: Operations Tools
-    details: Manage Jellyfin jobs, tasks, logs, backups, API keys, webhooks, imports, newsletters, health checks, authorised devices, plugins, and repair workflows.
+    details: Manage Jellyfin jobs, tasks, logs, backups, API keys, webhooks, imports, newsletters, health checks, authorised devices, plugins, and repair workflows. Backups can go off-server and are test-restored every week.
 ---
 
 ## Built For Daily Server Checks
