@@ -40,7 +40,7 @@ const groups = [
       { name: "Wizarr invites", why: "Hand out Jellyfin access without a second admin tab.", values: { jellyglance: true, jellystat: false, jellydash: false } },
       { name: "Maintainerr and Cleanuparr cleanup", why: "See what is marked for deletion, and what Cleanuparr is already handling.", values: { jellyglance: true, jellystat: false, jellydash: false } },
       { name: "Audiobookshelf listening", why: "Who is listening and what was added, next to your video libraries.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-      { name: "Integration health checks", why: "Know which Arr or download client is down.", values: { jellyglance: true, jellystat: false, jellydash: false } }
+      { name: "Integration health checks", why: "Know which Arr or download client is down, with one alert when it stops answering.", values: { jellyglance: true, jellystat: false, jellydash: false } }
     ]
   },
   {
@@ -49,7 +49,7 @@ const groups = [
       { name: "Webhooks and notifications", why: "Discord, ntfy, Telegram, and similar pings when something happens.", values: { jellyglance: true, jellystat: true, jellydash: true } },
       { name: "Email newsletters", why: "A weekly digest of new media and activity, per user if you like.", values: { jellyglance: true, jellystat: false, jellydash: false } },
       { name: "Jellyfin jobs and tasks", why: "Library scans and scheduled work from Glance.", values: { jellyglance: true, jellystat: false, jellydash: "Read-only task list" } },
-      { name: "Backups and restore", why: "Snapshot Glance data and bring it back after a rebuild.", values: { jellyglance: true, jellystat: true, jellydash: false } },
+      { name: "Backups and restore", why: "Scheduled Portable, Database, or Full backups, copied to SMB, NFS, FTP, or SFTP, test-restored weekly, with a safety copy before every upgrade.", values: { jellyglance: true, jellystat: true, jellydash: false } },
       { name: "Ask Blobbo", why: "A built-in helper that answers questions about your server and finds titles.", values: { jellyglance: true, jellystat: false, jellydash: false } }
     ]
   },
@@ -68,7 +68,7 @@ const groups = [
       { name: "Installable PWA", why: "Home-screen app instead of another browser tab.", values: { jellyglance: true, jellystat: false, jellydash: true } },
       { name: "Android companion app", why: "Streams, requests, health, and home-screen widgets on your phone.", values: { jellyglance: true, jellystat: false, jellydash: false } },
       { name: "Stream Deck / OpenDeck keys", why: "Live widgets on physical keys, with stop-stream on a long press.", values: { jellyglance: true, jellystat: false, jellydash: false } },
-      { name: "Homepage / Homarr API widgets", why: "Token-auth Homarr JSON, Homepage YAML, widgets-only keys, and Settings → API Key explorer.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Homepage / Homarr API widgets", why: "36 Homarr and Homepage widgets with previews, action buttons, widgets-only keys, and keys that can expire.", values: { jellyglance: true, jellystat: false, jellydash: false } },
       { name: "Docker self-host", why: "One Compose file for everyday installs.", values: { jellyglance: true, jellystat: true, jellydash: true } }
     ]
   }

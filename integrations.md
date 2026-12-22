@@ -255,6 +255,8 @@ Connected Seerr apps power the dedicated <strong>Requests</strong> page:
 
 Arr apps live under <strong>Settings &gt; Integrations &gt; Arr Apps</strong>. Each service accepts a base URL and API key, and the test action reports the app version when the service responds correctly.
 
+You can add more than one instance of each Arr app, such as a 4K or anime Radarr, and give each one a name and tags. Request rules can send matching requests to a chosen instance and folder, the calendar filters by tag, and each instance gets its own Server Jobs tab. Automation Health lists every instance with its version, health warnings, and free space, and compares two Radarrs or Sonarrs to show titles that are in only one, or monitored in one but not the other.
+
 <div class="integration-card-grid">
   <article>
     <img src="/icons/selfhst/sonarr.svg" alt="">

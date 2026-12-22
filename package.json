@@ -9,12 +9,12 @@
     "preview": "vitepress preview . --host 0.0.0.0"
   },
   "devDependencies": {
-    "vite": "8.3.4",
+    "vite": "8.4.5",
     "vitepress": "^1.6.4"
   },
   "overrides": {
     "vitepress": {
-      "vite": "6.4.3"
+      "vite": "6.4.6"
     },
     "source-map-js": "1.2.2"
   },
