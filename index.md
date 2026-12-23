@@ -73,3 +73,50 @@ JellyGlance is not trying to replace Jellyfin. It sits beside it and gathers the
     <p>Review watch history, Jellyfin jobs, task logs, imported legacy history, About-page release notes, and the operational context behind the dashboard.</p>
   </section>
 </div>
+
+## New In 1.4
+
+The 1.4 releases added a lot beyond the dashboard. Full notes for every release are on the [Releases](/releases) page.
+
+<div class="home-surface-grid">
+  <section>
+    <span>Backups</span>
+    <h2>Backups that leave the server and get tested.</h2>
+    <p>Portable, Database, or Full backups on several schedules, copied to SMB, NFS, FTP, SFTP, WebDAV, or S3. The newest Database or Full backup is test-restored every week, and scheduled runs can alert your webhooks. A passphrase-protected settings file moves your configuration and keys to a new server. Database and Full backups need PostgreSQL 18.</p>
+  </section>
+  <section>
+    <span>Arr apps</span>
+    <h2>Several Sonarrs and Radarrs.</h2>
+    <p>Add a 4K or anime instance next to the main one. Request rules route titles to the right instance and folder, the calendar filters by tag, and Automation Health compares two instances side by side.</p>
+  </section>
+  <section>
+    <span>Dashboards</span>
+    <h2>Homarr and Homepage widgets.</h2>
+    <p>36 ready-made widgets with previews, and with a write key they get buttons to pause downloads, stop streams, and approve requests. See <a href="/apps#dashboard-widgets">Apps</a>.</p>
+  </section>
+  <section>
+    <span>Collections</span>
+    <h2>Collections that build themselves.</h2>
+    <p>Follow a TMDB franchise, a Trakt list, or a Letterboxd list, and JellyGlance creates and refreshes the matching Jellyfin collection, with a generated poster and a list of titles you don't have yet.</p>
+  </section>
+  <section>
+    <span>Storage</span>
+    <h2>Duplicates, upgrades, and a storage forecast.</h2>
+    <p>Find movies stored more than once and the space the extra copies use, list titles below the quality you want and ask Radarr for better copies, and see where library space is heading on the Storage and Forecast tabs.</p>
+  </section>
+  <section>
+    <span>Cleanup</span>
+    <h2>Cleanup rules that are hard to get wrong.</h2>
+    <p>Rules start from presets that are all switched off, dry run is on by default, and favourites and anything someone is partway through are always protected. A leaving soon webhook warns people first.</p>
+  </section>
+  <section>
+    <span>Newsletter</span>
+    <h2>A newsletter builder.</h2>
+    <p>Poster cards, more blocks, per-recipient language, and seasonal themes. Post the same digest to Discord or Telegram, and send welcome, milestone, and welcome-back emails.</p>
+  </section>
+  <section>
+    <span>Letterboxd</span>
+    <h2>Letterboxd, properly.</h2>
+    <p>Link a profile on My Glance to see your diary and friends' reviews on film pages, get a Friends are watching rail, request from your Letterboxd watchlist, and export Jellyfin history in Letterboxd's import format.</p>
+  </section>
+</div>
