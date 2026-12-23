@@ -103,6 +103,10 @@ Requests, Downloads, Active Transcodes, Invites, Maintainerr, and Automation Hea
     <img src="/screenshots/jellyfin-jobs.png" alt="Jellyfin jobs page">
     <figcaption>Jellyfin Jobs gives admins scheduled task status, categories, last run state, and manual run controls.</figcaption>
   </figure>
+  <figure>
+    <img src="/screenshots/server-management.png" alt="Server Jobs page">
+    <figcaption>Server Jobs runs Jellyfin and Arr scheduled tasks, with a tab per Arr instance and the hours each job may run.</figcaption>
+  </figure>
 </div>
 
 User visibility controls can hide selected Jellyfin users from stats and activity when needed. Profile pages continue from here with personal watch history, media rails, favourites, watchlists, and recommendations.
@@ -118,7 +122,7 @@ Settings is organized into category-based sections with a collapsible sidebar. T
   </figure>
   <figure>
     <img src="/screenshots/settings-integrations.png" alt="Integrations settings">
-    <figcaption>Integrations groups Media Server, Arr Apps, Seerr Apps, Download Clients, and 3rd party apps.</figcaption>
+    <figcaption>Integrations is a compact list with search, status filters, and a health strip per app, including more than one instance of an Arr app.</figcaption>
   </figure>
   <figure>
     <img src="/screenshots/settings-security.png" alt="Security settings">
@@ -142,7 +146,11 @@ Settings is organized into category-based sections with a collapsible sidebar. T
   </figure>
   <figure>
     <img src="/screenshots/settings-webhooks.png" alt="Webhook settings">
-    <figcaption>Webhooks define destinations, event toggles, test delivery, and delivery history.</figcaption>
+    <figcaption>Webhooks define destinations, event toggles, quiet hours, card previews, test delivery, and delivery history.</figcaption>
+  </figure>
+  <figure>
+    <img src="/screenshots/settings-homarr.png" alt="Homarr and Homepage widget settings">
+    <figcaption>Homarr &amp; Homepage lists all 36 widgets with copy-ready snippets and previews at small, wide, and tall sizes.</figcaption>
   </figure>
 </div>
 
