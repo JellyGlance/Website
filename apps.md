@@ -77,7 +77,7 @@ These apps sign in to your own JellyGlance server. There is no cloud service in 
     <h3>JellyGlance Companion for Android</h3>
     <p>A native Android app with your server's streams, stats, requests, libraries, and health. Sign in with your JellyGlance account, using a password or Jellyfin Quick Connect. The app stays signed in for 7 days and renews itself while you use it.</p>
     <ul>
-      <li><strong>Home and Streams:</strong> health, what's playing, and today's numbers. Pause, resume, or seek a stream, message one viewer or everyone, or stop everything at once. Stopping or messaging a stream first asks for your device's screen lock.</li>
+      <li><strong>Home and Streams:</strong> health, what's playing, and today's numbers. Pause, resume, or seek a stream, message one viewer or everyone, or stop everything at once. Stop all asks for your device's screen lock first.</li>
       <li><strong>Requests:</strong> discover and request titles in Seerr, and approve, decline, or edit requests one at a time or in bulk.</li>
       <li><strong>Activity and Statistics:</strong> play history, recaps, timeline, transcodes, recently added titles, a calendar shaded by plays or watch time, this week against last week, and missing episodes with a Sonarr search button.</li>
       <li><strong>My Glance:</strong> continue watching, watchlist, favourites, achievements, and goals.</li>
