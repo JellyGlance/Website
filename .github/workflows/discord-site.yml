@@ -1,0 +1,60 @@
+name: Notify / Discord Site Deploy
+
+# Post to Discord when jellyglance.com is deployed from main, or when a deploy
+# fails. Only reads the finished "JellyGlance Site" run; it never changes how
+# the site is built or deployed. The daily scheduled rebuild only reports
+# failures, so the channel isn't pinged every morning.
+on:
+  workflow_run:
+    workflows:
+      - JellyGlance Site
+    types:
+      - completed
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  DISCORD_REPO_LABEL: Site
+
+jobs:
+  notify:
+    name: Post site deploy to Discord
+    if: >-
+      github.event.workflow_run.head_branch == 'main' &&
+      (
+        (contains(fromJSON('["push","workflow_dispatch"]'), github.event.workflow_run.event) &&
+         contains(fromJSON('["success","failure","timed_out","startup_failure"]'), github.event.workflow_run.conclusion)) ||
+        contains(fromJSON('["failure","timed_out","startup_failure"]'), github.event.workflow_run.conclusion)
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Post site deploy notification
+        env:
+          DISCORD_EVENT_TYPE: workflow
+          WORKFLOW_KIND: deploy
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_DEPLOY_WEBHOOK || secrets.DISCORD_BUILD_WEBHOOK || secrets.DISCORD_CI_WEBHOOK }}
+          DEPLOY_TARGET: https://jellyglance.com/
+          WORKFLOW_NAME: Site deploy
+          WORKFLOW_URL: ${{ github.event.workflow_run.html_url }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          TRIGGER_EVENT: ${{ github.event.workflow_run.event }}
+          DISPLAY_TITLE: ${{ github.event.workflow_run.display_title }}
+          ACTOR: ${{ github.event.workflow_run.triggering_actor.login }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          if [ -z "${DISCORD_WEBHOOK_URL}" ]; then
+            echo "::warning::DISCORD_DEPLOY_WEBHOOK (or DISCORD_BUILD_WEBHOOK / DISCORD_CI_WEBHOOK) is not set. Skipping."
+            exit 0
+          fi
+          node .github/scripts/discord-notify.mjs || echo "::warning::Discord site deploy notification failed."

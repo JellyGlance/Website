@@ -1,0 +1,47 @@
+# Path-based PR labels (actions/labeler v5+)
+content:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.md"
+          - "!README.md"
+
+assets:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "public/**/*.png"
+          - "public/**/*.jpg"
+          - "public/**/*.svg"
+          - "public/**/*.webp"
+          - "public/**/*.ico"
+
+widgets:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "public/widgets/**"
+
+site:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".vitepress/**"
+          - "public/**/*.html"
+          - "public/robots.txt"
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"
+          - "renovate.json"
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "package.json"
+          - "package-lock.json"
+
+security:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*secret*"
+          - "**/security*"
+          - ".github/workflows/codeql.yml"
+          - ".github/workflows/scorecard.yml"
