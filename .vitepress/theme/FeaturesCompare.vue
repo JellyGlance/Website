@@ -19,18 +19,18 @@ const groups = [
     name: "History and stats",
     rows: [
       { name: "Watch history", why: "What people finished, not only what is playing right now.", values: { jellyglance: true, jellystat: true, jellydash: true } },
-      { name: "User and watch statistics", why: "Who uses the server and which titles they actually watch.", values: { jellyglance: true, jellystat: true, jellydash: true } },
+      { name: "User and watch statistics", why: "Who uses the server and which titles they actually watch, compared with the previous period.", values: { jellyglance: true, jellystat: true, jellydash: true } },
       { name: "Weekly, monthly, and yearly recaps", why: "Look back on a week, month, or year, with shareable cards.", values: { jellyglance: true, jellystat: false, jellydash: "Monthly recap only" } },
-      { name: "Library insight and metadata gaps", why: "Spot missing posters and thin libraries before users do.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Library insight and metadata gaps", why: "Spot missing posters and thin libraries, find duplicate copies, and see the storage forecast.", values: { jellyglance: true, jellystat: false, jellydash: false } },
       { name: "Import Jellystat / Tautulli history", why: "Keep old watch stats when you switch dashboards.", values: { jellyglance: true, jellystat: false, jellydash: false } }
     ]
   },
   {
     name: "Requests and downloads",
     rows: [
-      { name: "Seerr request management", why: "Approve or reject Jellyseerr and Overseerr requests in Glance.", values: { jellyglance: true, jellystat: false, jellydash: true } },
+      { name: "Seerr request management", why: "Approve or reject Jellyseerr and Overseerr requests in Glance, with Discover shelves, trailers, and bulk actions.", values: { jellyglance: true, jellystat: false, jellydash: true } },
       { name: "Download queues", why: "Torrent and Usenet progress next to the request that started them.", values: { jellyglance: true, jellystat: false, jellydash: "Read-only queues, not linked to requests" } },
-      { name: "Arr release calendar", why: "Upcoming Sonarr, Radarr, and Lidarr dates in one place.", values: { jellyglance: true, jellystat: false, jellydash: false } }
+      { name: "Arr release calendar", why: "Upcoming Sonarr, Radarr, and Lidarr dates in Month or Agenda view, filtered by type, with a Hide downloaded switch and a calendar feed.", values: { jellyglance: true, jellystat: false, jellydash: false } }
     ]
   },
   {
@@ -47,9 +47,9 @@ const groups = [
     name: "Alerts and admin",
     rows: [
       { name: "Webhooks and notifications", why: "Discord, ntfy, Telegram, and similar pings when something happens.", values: { jellyglance: true, jellystat: true, jellydash: true } },
-      { name: "Email newsletters", why: "A weekly digest of new media and activity, per user if you like.", values: { jellyglance: true, jellystat: false, jellydash: false } },
+      { name: "Email newsletters", why: "A digest builder with poster cards and per-recipient language, also posted to Discord or Telegram.", values: { jellyglance: true, jellystat: false, jellydash: false } },
       { name: "Jellyfin jobs and tasks", why: "Library scans and scheduled work from Glance.", values: { jellyglance: true, jellystat: false, jellydash: "Read-only task list" } },
-      { name: "Backups and restore", why: "Scheduled Portable, Database, or Full backups, copied to SMB, NFS, FTP, SFTP, WebDAV, or S3, test-restored weekly, with a safety copy before every upgrade.", values: { jellyglance: true, jellystat: true, jellydash: false } },
+      { name: "Backups and restore", why: "Scheduled Portable, Database, or Full backups, copied to SMB, NFS, FTP, SFTP, WebDAV, or S3, test-restored weekly. Database and Full backups need PostgreSQL 18.", values: { jellyglance: true, jellystat: true, jellydash: false } },
       { name: "Ask Blobbo", why: "A built-in helper that answers questions about your server and finds titles.", values: { jellyglance: true, jellystat: false, jellydash: false } }
     ]
   },
