@@ -9,8 +9,8 @@
     "preview": "vitepress preview . --host 0.0.0.0"
   },
   "devDependencies": {
-    "vite": "8.4.5",
-    "vitepress": "^1.6.4"
+    "vite": "8.4.6",
+    "vitepress": "1.6.4"
   },
   "overrides": {
     "vitepress": {
