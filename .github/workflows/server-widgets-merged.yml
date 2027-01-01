@@ -1,0 +1,48 @@
+name: Server widget PR merged
+
+# JellyGlance/Server opens widgets/server-pr-<N> PRs here when its Homarr widget pack changes.
+# When one is merged, tell the Server so it re-runs the "Website widget files" check on PR <N>,
+# which then passes because these files now match.
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  notify-server:
+    name: Re-run the Server widget check
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'widgets/server-pr-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The workflow token cannot reach another repository; the Check Bot token is limited to Server.
+      - name: Mint JellyGlance Check Bot token for Server
+        id: bot
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
+        with:
+          app-id: ${{ secrets.CHECK_BOT_APP_ID }}
+          private-key: ${{ secrets.CHECK_BOT_PRIVATE_KEY }}
+          owner: JellyGlance
+          repositories: Server
+
+      - name: Send repository_dispatch to Server
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          pr="${HEAD_REF#widgets/server-pr-}"
+          case "$pr" in
+            ''|*[!0-9]*) echo "Branch ${HEAD_REF} does not name a Server PR; nothing to do."; exit 0 ;;
+          esac
+          gh api repos/JellyGlance/Server/dispatches \
+            -f event_type=website-widgets-merged \
+            -F "client_payload[server_pr]=${pr}"
+          echo "::notice title=Server notified::Re-running the widget check on JellyGlance/Server#${pr}"
