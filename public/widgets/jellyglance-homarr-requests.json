@@ -1,7 +1,7 @@
 {
   "$schema": "homarr-custom-widget-v2",
   "name": "JellyGlance requests",
-  "description": "Jellyseerr and Overseerr request counts.",
+  "description": "Jellyseerr and Seerr/Overseerr request counts.",
   "iconUrl": "https://jellyglance.com/project-logo.png",
   "sources": {
     "default": {
